@@ -55,6 +55,9 @@ def main():
     members = read("members.csv")
     statements = {r["gs_number"]: r for r in read("statements.csv")}
     wiki = {r["gs_number"]: r for r in read("wikipedia.csv") if r["status"] in ("confirmed", "likely")}
+    online = {}
+    for r in read("online-presence.csv"):
+        if r["kind"] in ("blog", "website", "newsletter", "podcast", "video"): online.setdefault(r["gs_number"], []).append(r)
     held = sum(1 for r in statements.values() if r["status"] in ("downloaded", "compiled", "answers"))
     today = datetime.date.today().isoformat()
     out = [
@@ -68,6 +71,9 @@ def main():
         f"co-option were not elected and have no statements.", "",
         f"A member's name is a link to their English Wikipedia article where one exists ({len(wiki)} members), "
         f"found by `agent/find_wikipedia.py` and checked against the member's role.", "",
+        f"The Online column links the blog, website, podcast or video that {len(online)} members point to in their own "
+        f"statements, found by `agent/find_online.py` (`data/online-presence.csv`); a label without a link means the "
+        f"statement mentions one but gives no address.", "",
         f"Generated {today} by `agent/make_members_page.py` from `data/members.csv`, `data/statements.csv` and `data/wikipedia.csv`.", "",
     ]
     section = None
@@ -76,12 +82,13 @@ def main():
         if house != section:
             section = house
             out += ["", f"## {HOUSE_NAMES.get(house, house)}", "",
-                    "| GS | Name | Constituency | House | Statement | Note |", "|---:|---|---|---|---|---|"]
+                    "| GS | Name | Constituency | House | Statement | Online | Note |", "|---:|---|---|---|---|---|---|"]
         r = statements.get(m["gs_number"])
         name = esc(" ".join(x for x in (m["title"], m["first_name"], m["last_name"]) if x))
         w = wiki.get(m["gs_number"])
         if w: name = f"[{name}]({w['url']})"
-        out.append(f"| {m['gs_number']} | {name} | {esc(m['constituency'])} | {m['house']} | {statement_cell(r)} | {note_cell(r)} |")
+        web = ", ".join(f"[{o['kind']}]({o['url']})" if o["url"] else o["kind"] for o in online.get(m["gs_number"], []))
+        out.append(f"| {m['gs_number']} | {name} | {esc(m['constituency'])} | {m['house']} | {statement_cell(r)} | {web} | {note_cell(r)} |")
     (ROOT / "members.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"wrote members.md: {len(members)} members, {held} statements linked")
 

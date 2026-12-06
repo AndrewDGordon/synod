@@ -23,6 +23,7 @@ This is a public repo for public data about the General Synod.
 - [data/aliases.csv](data/aliases.csv): spellings of surnames used on diocesan pages that differ from the national list.
 - [data/notes.csv](data/notes.csv): why a member has no statement, by GS number.
 - [data/wikipedia.csv](data/wikipedia.csv): the English Wikipedia article about each member where one exists, found by `agent/find_wikipedia.py` (search by name, then the article's opening checked against the member's title and role; a few matches accepted or rejected by hand after reading the member's statement).
+- [data/online-presence.csv](data/online-presence.csv): the blogs, websites, newsletters, podcasts, videos and social accounts that members point to in their own statements, with the words that mention each, found by `agent/find_online.py`; [data/online-presence-manual.csv](data/online-presence-manual.csv) records the decisions taken by hand.
 - [data/statements.csv](data/statements.csv): one row per elected member, with the URL, local path and SHA-256 of the statement found for them, if any.
 - [data/coverage.md](data/coverage.md): statements found per diocese.
 - `statements/` (not in the repo, see below): the downloaded election statements, one folder per diocese or constituency, files named `<GS number>-<surname>-<first name>`.
@@ -48,8 +49,15 @@ fallback:
    added with `agent/import_file.py <gs_number> <path> <url>`.
 
 Rerun both scripts to refresh, then `agent/make_members_page.py`, `agent/make_thumbs.py` and `agent/make_site.py` to
-regenerate [members.md](members.md), the thumbnails and the web page. Pass diocese names to limit a run to those dioceses.
-Requires Python 3 with `requests`, `beautifulsoup4` and `lxml`, and `pdftotext` (poppler).
+regenerate [members.md](members.md), the thumbnails and the web page. `agent/extract_text.py` writes the text of every
+statement into the local `statements/text/` folder (PyMuPDF keeps the ligatures that pdftotext drops from some
+diocesan PDFs), and `agent/find_online.py` reads those texts for the blogs, websites, podcasts and videos members
+mention: the announcing words (blog, Substack, newsletter, podcast, YouTube, "my website") with any address within a
+sentence of them, every other web address less email providers, church and diocesan sites and shorteners, and social
+accounts. A candidate site is fetched and called a blog when its page has a blog path, a blogging platform or links
+to dated posts; a member's own word stands when the page says otherwise or will not answer scripted requests. Rows
+of `data/online-presence-manual.csv` (`add` or `drop`, by address or by kind) are applied last. Pass diocese names to limit a run to those dioceses.
+Requires Python 3 with `requests`, `beautifulsoup4`, `lxml` and `pymupdf`, and `pdftotext` (poppler) and `pandoc`.
 
 ### The statements themselves
 

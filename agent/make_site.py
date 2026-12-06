@@ -47,6 +47,17 @@ def wplink(w, text, cls):
     return f'<a class="{cls}" href="{h(w["url"])}" data-title="{h(w["title"])}" data-abstract="{h(w.get("abstract", ""))}"{thumb}>{h(text)}</a>'
 
 
+ONLINE_LABEL = {"blog": "Blog", "website": "Website", "newsletter": "Newsletter", "podcast": "Podcast", "video": "Video"}
+
+
+def online_link(o):
+    """A labelled link to a blog, website, podcast or video the member mentions, or the label alone when no address was given."""
+    label = ONLINE_LABEL.get(o["kind"], o["kind"].title())
+    tip = (o["title"] + " — " if o["title"] else "") + o["evidence"]
+    if o["url"]: return f'<a class="web" href="{h(o["url"])}" title="{h(tip)}">{label}</a>'
+    return f'<span class="web" title="{h(tip)}">{label}</span>'
+
+
 def initials(m):
     return "".join(x[0] for x in (m["first_name"], m["last_name"]) if x).upper()[:2]
 
@@ -58,6 +69,9 @@ def main():
     extras = {r["gs_number"]: r for r in read("wikipedia-images.csv")}
     images = {k: v for k, v in extras.items() if v["thumb_url"]}
     const_wp = {r["constituency"]: r for r in read("constituency-wikipedia.csv")}  # dioceses, other constituencies, house:<House>
+    online = {}
+    for r in read("online-presence.csv"):
+        if r["kind"] in ("blog", "website", "newsletter", "podcast", "video"): online.setdefault(r["gs_number"], []).append(r)
     thumbs = {}
     for r in read("../docs/thumbs/index.csv") if (ROOT / "docs" / "thumbs" / "index.csv").exists() else []:
         thumbs.setdefault(r["gs_number"], []).append(r)
@@ -87,13 +101,14 @@ def main():
                            f'alt="Page {t["page"]} of the statement of {name}">' for t in pages)
             st = (f'<a class="thumbs" href="{h(r["statement_url"])}" data-pages="{",".join(f"{gs}-{t[chr(112)+chr(97)+chr(103)+chr(101)]}" for t in pages)}" '
                   f'data-title="{name}" aria-label="{label}, {len(pages)} page{"s" if len(pages) > 1 else ""}">{imgs}</a> ' + st)
+        web = " ".join(online_link(o) for o in online.get(gs, []))
         note = note_text(r)
         elected = "yes" if r else "no"
         has = "yes" if r and r["status"] in ("downloaded", "compiled", "answers") else "no"
         search = " ".join([name, m["constituency"], m["house"], gs]).lower()
         rows.append(f'<tr data-house="{h(m["house"])}" data-const="{h(m["constituency"])}" data-elected="{elected}" data-statement="{has}" data-search="{h(search)}">'
                     f'<td class="photo">{photo}</td><td class="gs">{gs}</td><td class="name">{name_html}</td>'
-                    f'<td>{const_html}</td><td>{house_html}</td><td class="st">{st}</td><td class="note">{h(note)}</td></tr>')
+                    f'<td>{const_html}</td><td>{house_html}</td><td class="st">{st}</td><td class="web">{web}</td><td class="note">{h(note)}</td></tr>')
 
     credits = []
     for gs, im in sorted(images.items(), key=lambda x: int(x[0])):
@@ -144,6 +159,9 @@ a:hover {{ text-decoration:underline; }}
 a.wp::after {{ content:" W"; font:600 .7rem system-ui, sans-serif; color:var(--muted); vertical-align:super; }}
 a.doc {{ display:inline-block; background:var(--chip); color:var(--accent2); border-radius:6px; padding:1px 8px; font-family:system-ui, sans-serif; font-size:.85rem; white-space:nowrap; }}
 a.src {{ font-family:system-ui, sans-serif; font-size:.8rem; color:var(--muted); margin-left:4px; }}
+td.web {{ white-space:nowrap; }}
+.web {{ display:inline-block; background:var(--chip); border-radius:6px; padding:1px 8px; font-family:system-ui, sans-serif; font-size:.8rem; margin:1px 2px 1px 0; }}
+span.web {{ color:var(--muted); cursor:help; }}
 td.note {{ color:var(--muted); font-size:.85rem; max-width:34ch; }}
 td.st {{ white-space:nowrap; }}
 a.thumbs {{ display:inline-flex; gap:3px; vertical-align:middle; margin-right:8px; }}
@@ -169,7 +187,7 @@ a.cwp {{ color:inherit; border-bottom:1px dotted var(--muted); }}
 <body>
 <header>
 <h1>General Synod 2026–2031<small>Members of the Church of England's General Synod, their election statements, and their Wikipedia articles</small></h1>
-<p class="lede">Names, GS numbers, constituencies and houses follow the Church of England's <a href="{SOURCE_PDF}">list of members</a> (October 2026). Where a diocese or the Church of England has published a candidate's election address, the statement link leads to the publisher's own copy. A linked name opens the member's Wikipedia article, and resting on it shows the article's opening lines. Constituency and House names link to their articles in the same way. Photographs come from Wikipedia and are credited below. The small page images beside each statement show its shape, not its text; rest on them for a closer look, and click to open the publisher's PDF.</p>
+<p class="lede">Names, GS numbers, constituencies and houses follow the Church of England's <a href="{SOURCE_PDF}">list of members</a> (October 2026). Where a diocese or the Church of England has published a candidate's election address, the statement link leads to the publisher's own copy. A linked name opens the member's Wikipedia article, and resting on it shows the article's opening lines. Constituency and House names link to their articles in the same way. The Online column links the blog, website, podcast or video a member points to in their own statement; rest on it to see the words that mention it. Photographs come from Wikipedia and are credited below. The small page images beside each statement show its shape, not its text; rest on them for a closer look, and click to open the publisher's PDF.</p>
 <div class="stats">
 <div><b>{len(members)}</b><span>members</span></div>
 <div><b>{len(statements)}</b><span>elected members</span></div>
@@ -177,6 +195,7 @@ a.cwp {{ color:inherit; border-bottom:1px dotted var(--muted); }}
 <div><b>{len(wiki)}</b><span>Wikipedia articles</span></div>
 <div><b>{len(images)}</b><span>photographs</span></div>
 <div><b>{sum(len(v) for v in thumbs.values())}</b><span>statement pages</span></div>
+<div><b>{len(online)}</b><span>mention a blog, site, podcast or video</span></div>
 </div>
 </header>
 <main>
@@ -186,11 +205,12 @@ a.cwp {{ color:inherit; border-bottom:1px dotted var(--muted); }}
 <select id="const" aria-label="Constituency"><option value="">All constituencies</option>{options}</select>
 <label><input type="checkbox" id="withst"> with a statement</label>
 <label><input type="checkbox" id="withwp"> on Wikipedia</label>
+<label><input type="checkbox" id="withweb"> with a blog or site</label>
 <span class="count" id="count"></span>
 </div>
 <div class="tablewrap">
 <table id="t">
-<thead><tr><th></th><th data-k="gs" class="sorted">GS</th><th data-k="name">Name</th><th data-k="const">Constituency</th><th data-k="house">House</th><th>Statement</th><th class="note">Note</th></tr></thead>
+<thead><tr><th></th><th data-k="gs" class="sorted">GS</th><th data-k="name">Name</th><th data-k="const">Constituency</th><th data-k="house">House</th><th>Statement</th><th>Online</th><th class="note">Note</th></tr></thead>
 <tbody>
 {chr(10).join(rows)}
 </tbody>
@@ -232,18 +252,18 @@ a.cwp {{ color:inherit; border-bottom:1px dotted var(--muted); }}
   card.addEventListener('mouseenter',()=>clearTimeout(hideTimer)); card.addEventListener('mouseleave',hide);
   document.addEventListener('keydown',e=>{{ if(e.key==='Escape'){{card.classList.remove('show');}} }});
   const q=document.getElementById('q'), house=document.getElementById('house'), cst=document.getElementById('const'),
-        withst=document.getElementById('withst'), withwp=document.getElementById('withwp'), count=document.getElementById('count'),
+        withst=document.getElementById('withst'), withwp=document.getElementById('withwp'), withweb=document.getElementById('withweb'), count=document.getElementById('count'),
         tbody=document.querySelector('#t tbody'), rows=[...tbody.rows];
   function apply(){{
     const s=q.value.trim().toLowerCase(), hv=house.value, cv=cst.value; let n=0;
     for(const r of rows){{
       const ok=(!s||r.dataset.search.includes(s))&&(!hv||r.dataset.house===hv)&&(!cv||r.dataset.const===cv)
-        &&(!withst.checked||r.dataset.statement==='yes')&&(!withwp.checked||r.querySelector('a.wp'));
+        &&(!withst.checked||r.dataset.statement==='yes')&&(!withwp.checked||r.querySelector('a.wp'))&&(!withweb.checked||r.querySelector('a.web, span.web'));
       r.classList.toggle('hide',!ok); if(ok)n++;
     }}
     count.textContent=n+' of '+rows.length;
   }}
-  [q,house,cst,withst,withwp].forEach(e=>e.addEventListener('input',apply));
+  [q,house,cst,withst,withwp,withweb].forEach(e=>e.addEventListener('input',apply));
   let dir=1, key='gs';
   document.querySelectorAll('thead th[data-k]').forEach(th=>th.addEventListener('click',()=>{{
     const k=th.dataset.k; dir = (k===key)?-dir:1; key=k;
