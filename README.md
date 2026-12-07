@@ -23,7 +23,7 @@ This is a public repo for public data about the General Synod.
 - [data/aliases.csv](data/aliases.csv): spellings of surnames used on diocesan pages that differ from the national list.
 - [data/notes.csv](data/notes.csv): why a member has no statement, by GS number.
 - [data/wikipedia.csv](data/wikipedia.csv): the English Wikipedia article about each member where one exists, found by `agent/find_wikipedia.py` (search by name, then the article's opening checked against the member's title and role; a few matches accepted or rejected by hand after reading the member's statement).
-- [data/online-presence.csv](data/online-presence.csv): the blogs, websites, newsletters, podcasts, videos and social accounts that members point to in their own statements, with the words that mention each, found by `agent/find_online.py`; [data/online-presence-manual.csv](data/online-presence-manual.csv) records the decisions taken by hand.
+- [data/online-presence.csv](data/online-presence.csv): the blogs, websites, newsletters, podcasts, videos and social accounts of members, found in their own statements by `agent/find_online.py` (with the words that mention each) and in Wikidata, Wikipedia, Via Media News and Psephizo by `agent/find_online_elsewhere.py` ([data/online-elsewhere.csv](data/online-elsewhere.csv)); [data/online-presence-manual.csv](data/online-presence-manual.csv) records the decisions taken by hand.
 - [data/statements.csv](data/statements.csv): one row per elected member, with the URL, local path and SHA-256 of the statement found for them, if any.
 - [data/coverage.md](data/coverage.md): statements found per diocese.
 - `statements/` (not in the repo, see below): the downloaded election statements, one folder per diocese or constituency, files named `<GS number>-<surname>-<first name>`.
@@ -56,7 +56,13 @@ mention: the announcing words (blog, Substack, newsletter, podcast, YouTube, "my
 sentence of them, every other web address less email providers, church and diocesan sites and shorteners, and social
 accounts. A candidate site is fetched and called a blog when its page has a blog path, a blogging platform or links
 to dated posts; a member's own word stands when the page says otherwise or will not answer scripted requests. Rows
-of `data/online-presence-manual.csv` (`add` or `drop`, by address or by kind) are applied last. Pass diocese names to limit a run to those dioceses.
+`agent/find_online_elsewhere.py` looks beyond the statements and writes `data/online-elsewhere.csv`: the official
+website, blog and social-account properties of the Wikidata item behind each member's Wikipedia article, the
+article's external links whose host carries the member's surname, the author of every post on Via Media News
+(from its sitemap and each post's author tag) and the writer named in the opening lines of each guest post on
+Psephizo, matched to members by name (a name two members share is skipped; Thinking Anglicans refuses scripted
+requests). `find_online.py` adds those rows where the statement said nothing about that site, then applies the rows
+of `data/online-presence-manual.csv` (`add` or `drop`, by address or by kind) last. Pass diocese names to limit a run to those dioceses.
 Requires Python 3 with `requests`, `beautifulsoup4`, `lxml` and `pymupdf`, and `pdftotext` (poppler) and `pandoc`.
 
 ### The statements themselves

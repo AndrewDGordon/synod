@@ -7,7 +7,9 @@ any URL within a sentence of them; for every web address in the statement, less 
 church and diocesan sites, campaigns and shorteners, which leaves the candidate personal sites; and
 for social accounts. Each candidate site is fetched and called a blog when its page carries an RSS or
 Atom feed, a blog path or the word blog in its title or navigation, a website otherwise, and dead
-when it does not answer. data/online-presence-manual.csv (gs_number, url, kind, action, note; action
+when it does not answer. Rows of data/online-elsewhere.csv (agent/find_online_elsewhere.py: Wikidata,
+Wikipedia, Via Media and Psephizo) are added where the statement said nothing about that site, then
+data/online-presence-manual.csv (gs_number, url, kind, action, note; action
 add or drop) records decisions taken by hand and is applied last. Writes data/online-presence.csv."""
 import csv, re, sys
 from collections import Counter
@@ -20,6 +22,7 @@ from common import DATA, ROOT, fetch, log, read_csv, write_csv
 TEXT = ROOT / "statements" / "text"
 OUT = DATA / "online-presence.csv"
 MANUAL = DATA / "online-presence-manual.csv"
+ELSEWHERE = DATA / "online-elsewhere.csv"
 FIELDS = ["gs_number", "name", "constituency", "kind", "url", "title", "how", "evidence", "checked"]
 
 # Words that announce an online presence, with the kind each suggests.
@@ -45,7 +48,7 @@ SKIP = {"meet.google.com", "zoom.us", "tinyurl.com", "bit.ly", "t.co", "goo.gl",
         "eventbrite.com", "justgiving.com", "paypal.com", "gov.uk", "nhs.uk", "bbc.co.uk", "theguardian.com", "thetimes.co.uk",
         "churchtimes.co.uk", "telegraph.co.uk", "spck.org.uk", "ivpress.com", "grovebooks.co.uk", "sagepub.com", "amazon.de"}
 ORG_RE = re.compile(r"diocese|dioc|cathedral|cofe|anglican|parish|church|minster|abbey|chapel|benefice|deanery|synod|\.ac\.uk$|\.sch\.uk$|"
-                    r"\.gov\.uk$|\.nhs\.uk$|\.org\.uk$|school|college|university|hospice|charity|trust|foundation|savetheparish|togethercofe|"
+                    r"\.gov\.uk$|\.nhs\.uk$|\.org\.uk$|parliament|school|college|university|hospice|charity|trust|foundation|savetheparish|togethercofe|"
                     r"cofesuffolk|dziegiels\.me$", re.I)
 WINDOW = 160  # characters either side of a word in which a URL is taken to be the thing announced
 
@@ -86,11 +89,11 @@ def look_at(url):
     if st is None or st >= 400 or not body: return "dead", ""
     head = body[:200000]
     title = re.sub(r"\s+", " ", (re.search(r"<title[^>]*>(.*?)</title>", head, re.I | re.S) or [None, ""])[1]).strip()[:120]
-    if re.search(r"/blog\b", url, re.I): return "blog", title
+    if re.search(r"/blog\b|^https?://blog\.", url, re.I): return "blog", title
     if re.search(r"fellowship|solicitors|\bltd\b|limited|society|trust|church|diocese|diocesan|fund\b|charity|worldwide|association|council|company|school|college", title, re.I):
         return "organisation", title
     platform = re.search(r"\.(?:wordpress|blogspot|substack|medium|ghost)\.", url, re.I)
-    nav_blog = re.search(r"<a[^>]+href=[\"'][^\"']*(?:/blog|/posts|/articles|/writing|/news)[\"'/#?]", head, re.I) or re.search(r"\bblog\b", title, re.I)
+    nav_blog = re.search(r"<a[^>]+href=[\"'][^\"']*(?:/blog|/posts|/articles|/writing)[\"'/#?]", head, re.I) or re.search(r"\bblog\b", title, re.I)
     dated = len(re.findall(r"href=[\"'][^\"']*/20\d\d/\d\d/", head)) >= 3  # three links to dated posts
     if platform or nav_blog or dated or re.search(r"/blog\b", url, re.I): return "blog", title
     return "website", title
@@ -156,6 +159,20 @@ def main():
             r["checked"] = __import__("datetime").date.today().isoformat() if do_fetch else ""
     found = [r for r in found if r["kind"] != "organisation"]
 
+    # What the other sources found (agent/find_online_elsewhere.py), where the statement said nothing about that site.
+    if ELSEWHERE.exists():
+        have = {(r["gs_number"], registrable(host_of(r["url"]))) for r in found if r["url"]}
+        for e in read_csv(ELSEWHERE):
+            site = registrable(host_of(e["url"]))
+            if e["kind"] in ("dead", "candidate") or (e["gs_number"], site) in have: continue
+            m = members.get(e["gs_number"])
+            if not m: continue
+            have.add((e["gs_number"], site))
+            found.append(dict(gs_number=e["gs_number"], name=e["name"], constituency=m["constituency"], kind=e["kind"], url=e["url"],
+                              title=e["title"], how=e["source"], evidence=e["evidence"], checked=e["checked"]))
+            # a word-only mention of the same kind is now answered
+            found = [r for r in found if not (r["gs_number"] == e["gs_number"] and not r["url"] and r["kind"] == e["kind"])]
+
     # Hand decisions last.
     if MANUAL.exists():
         for h in read_csv(MANUAL):
@@ -168,7 +185,7 @@ def main():
                 found = [r for r in found if not (r["gs_number"] == h["gs_number"] and r["url"] and registrable(host_of(r["url"])) == registrable(host_of(h["url"])))]
                 found.append(dict(gs_number=h["gs_number"], name=" ".join(x for x in (m["first_name"], m["last_name"]) if x), constituency=m["constituency"],
                                   kind=h["kind"], url=h["url"], title="", how="hand", evidence=h["note"], checked=""))
-    order = {"blog": 0, "website": 1, "newsletter": 2, "podcast": 3, "video": 4, "social": 5, "dead": 6}
+    order = {"blog": 0, "writing": 1, "website": 2, "newsletter": 3, "podcast": 4, "video": 5, "social": 6, "dead": 7}
     found.sort(key=lambda r: (int(r["gs_number"]), order.get(r["kind"], 9), r["url"]))
     write_csv(OUT, found, FIELDS)
     kinds = Counter(r["kind"] for r in found)
