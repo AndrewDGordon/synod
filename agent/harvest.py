@@ -43,6 +43,9 @@ def anchors(soup, base):
         for _ in range(2):
             if parent is None: break
             ptxt = parent.get_text(" ", strip=True)
+            # the other links' own text is theirs, not this link's context (a list of candidates)
+            for b in parent.find_all("a"):
+                if b is not a: ptxt = ptxt.replace(b.get_text(" ", strip=True), " ")
             if len(ptxt) < 300: ctx = ctx + " " + ptxt; parent = parent.parent
             else: break
         fname = urllib.parse.unquote(urllib.parse.urlparse(href).path.rsplit("/", 1)[-1])
@@ -116,7 +119,7 @@ def safe_name(m, ext):
 
 
 def download(url, m, diocese):
-    st, ct, body = fetch(url, binary=True, timeout=60)
+    st, ct, body = fetch(url, binary=True, timeout=60, sleep=4)  # a burst of document requests trips some hosts' bot filters
     if st != 200 or not body: return None
     ext = {"application/pdf": ".pdf", "application/msword": ".doc",
            "application/vnd.openxmlformats-officedocument.wordprocessingml.document": ".docx"}.get(ct)
@@ -161,11 +164,15 @@ def harvest_diocese(diocese, members, pages, domain):
         for m in members:
             if re.search(rf"\b{re.escape(fold(m['last_name']))}\b", text): named.setdefault(m["gs_number"], page)
         cands = []  # (priority, member, href, page)
-        for href, atext, ctx, fname in anchors(soup, page):
+        links = list(anchors(soup, page))
+        # members named by a link's own text or filename need no fallback to the surrounding text,
+        # which on a list of candidates names their neighbours too
+        own = {m["gs_number"] for href, atext, ctx, fname in links for m in member_matches(members, atext, fname)}
+        for href, atext, ctx, fname in links:
             if SKIP_RE.search(atext) and not DOC_RE.search(href): continue
             if SKIP_RE.search(fname) and not HINT_RE.search(fname): continue
             # the link's own text and filename first; the surrounding text only as a fallback
-            hits = member_matches(members, atext, fname) or member_matches(members, ctx, fname)
+            hits = member_matches(members, atext, fname) or [m for m in member_matches(members, ctx, fname) if m["gs_number"] not in own]
             if len(hits) > 1:  # e.g. "Hannah Lockwood" when another member's surname is Hannah
                 best = [h for h in hits if name_agreement(h, atext + " " + fname) > 0]
                 hits = best if len(best) == 1 else hits

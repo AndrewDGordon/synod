@@ -81,7 +81,7 @@ def fetch(url, timeout=25, binary=False, sleep=0.4):
         except requests.RequestException as e:
             log(f"    ! {url}: {e.__class__.__name__}")
             return None, None, None
-        if r.status_code != 429: break
-        time.sleep(5 * (attempt + 1))  # rate limited: back off and retry
+        if r.status_code not in (429, 403): break
+        time.sleep(8 * (attempt + 1))  # rate limited, or a bot filter (Cloudflare answers a burst with 403): back off and retry
     ct = r.headers.get("content-type", "").split(";")[0].strip().lower()
     return r.status_code, ct, (r.content if binary else r.text)
