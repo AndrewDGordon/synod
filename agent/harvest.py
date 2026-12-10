@@ -230,11 +230,12 @@ def harvest_urls(diocese, members, found):
 def existing_file(diocese, m):
     """A file imported by hand earlier (statements/<Diocese>/<gs>-*), kept when the site now refuses scripts."""
     d = STATEMENTS / diocese.replace(" ", "_").replace("&", "and")
-    for p in sorted(d.glob(f"{m['gs_number']}-*")) if d.exists() else []:
+    names = {f"{m['gs_number']}-*", f"{int(m['gs_number']):03d}-*"}  # files are named with the GS number padded to three digits
+    for p in sorted(p for g in names for p in d.glob(g)) if d.exists() else []:
         body = p.read_bytes()
         ct = "application/pdf" if p.suffix == ".pdf" else "application/octet-stream"
         return dict(file=str(p.relative_to(ROOT)), content_type=ct, bytes=len(body), sha256=hashlib.sha256(body).hexdigest(),
-                    note="kept from an earlier hand import; site refuses scripted download")
+                    note="kept from an earlier fetch; the site now refuses scripted download")
     return None
 
 

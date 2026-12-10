@@ -1,6 +1,6 @@
 # Coverage of General Synod election statements by diocese
 
-Generated 2026-12-09 by agent/harvest.py from data/statements.csv.
+Generated 2026-12-10 by agent/harvest.py from data/statements.csv.
 
 Answers = candidates' answers to electors' questions found where no election address is online.
 
@@ -8,14 +8,14 @@ Answers = candidates' answers to electors' questions found where no election add
 |---|---:|---:|---:|---:|---:|---:|---|
 | Armed Forces | 6 | 0 | 0 | 0 | 0 | 6 |  |
 | Bath and Wells | 9 | 9 | 0 | 0 | 0 | 0 | https://bathandwells.org.uk/who-we-are/general-synod/general-synod-elections/ |
-| Birmingham | 6 | 6 | 0 | 0 | 0 | 0 | https://cofebirmingham.com/about-us/who-we-are/our-governance/elections-to-general-synod/ |
+| Birmingham | 6 | 6 | 0 | 0 | 0 | 0 | https://cofebirmingham.com/about-us/who-we-are/our-governance/ |
 | Blackburn | 12 | 12 | 0 | 0 | 0 | 0 | https://blackburn.anglican.org/general-synod-elections-2026 |
 | Bristol | 6 | 6 | 0 | 0 | 0 | 0 | https://bristol.anglican.org/aboutus/governance/generalsynod/ |
 | Canterbury | 6 | 6 | 0 | 0 | 0 | 0 | https://canterburydiocese.org/our-life/our-governance/general-synod/ |
 | Carlisle | 7 | 7 | 0 | 0 | 0 | 0 | https://www.carlislediocese.org.uk/general-synod/ |
 | Chelmsford | 12 | 12 | 0 | 0 | 0 | 0 | https://www.chelmsford.anglican.org/about-us/synod-committees/general-synod-elections-2026 |
 | Chester | 13 | 13 | 0 | 0 | 0 | 0 | https://www.chesterdiocese.org/content/general-synod-elections |
-| Chichester | 13 | 13 | 0 | 0 | 0 | 0 | https://www.chichester.anglican.org/documents/martin-poole-election-address/ |
+| Chichester | 13 | 13 | 0 | 0 | 0 | 0 | https://www.chichester.anglican.org/documents/thomas-carpenter-election-address/ |
 | Coventry | 6 | 6 | 0 | 0 | 0 | 0 | https://coventry.anglican.org/who-are-we/dbf-governance/governance/general-synod-members.php |
 | Deans | 5 | 4 | 0 | 0 | 1 | 0 | https://www.churchofengland.org/national-bodies/general-synod/elections-synod/general-synod-election-results-2026 |
 | Derby | 6 | 6 | 0 | 0 | 0 | 0 | https://derby.anglican.org/en/synod-2026-candidates.html |
@@ -45,7 +45,7 @@ Answers = candidates' answers to electors' questions found where no election add
 | Sodor and Man | 2 | 2 | 0 | 0 | 0 | 0 | https://www.sodorandman.im/introducing-our-new-general-synod-representatives/ |
 | Southwark | 15 | 15 | 0 | 0 | 0 | 0 | https://southwark.anglican.org/about-us/who-we-are/governance-synods/ |
 | Southwell & Nottingham | 7 | 7 | 0 | 0 | 0 | 0 | https://southwell.anglican.org/gs-elections-2026-election-addresses-and-other-electoral-material/ |
-| St Albans | 10 | 10 | 0 | 0 | 0 | 0 | https://www.stalbansdiocese.org/resource/revd-chris-kilgour-general-synod-election-address/ |
+| St Albans | 10 | 10 | 0 | 0 | 0 | 0 | https://www.stalbansdiocese.org/resource/emma-robarts-general-synod-election-address/ |
 | St Eds and Ipswich | 6 | 6 | 0 | 0 | 0 | 0 | https://cofesuffolk.org/about-us/diocesan-goverance/general-synod/ |
 | Suffragan Bishop | 10 | 9 | 0 | 0 | 0 | 1 | https://www.churchofengland.org/national-bodies/general-synod/elections-synod/general-synod-election-results-2026 |
 | Truro | 6 | 6 | 0 | 0 | 0 | 0 | https://trurodiocese.org.uk/resources/policy-governance/general-synod/gsreps/ |
