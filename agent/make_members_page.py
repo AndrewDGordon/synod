@@ -58,6 +58,8 @@ def main():
     online = {}
     for r in read("online-presence.csv"):
         if r["kind"] in ("blog", "writing", "website", "newsletter", "podcast", "video"): online.setdefault(r["gs_number"], []).append(r)
+    for r in read("x-accounts.csv"):
+        if r["confidence"] == "confirmed": online.setdefault(r["gs_number"], []).append(dict(kind="X", url=r["url"], title="@" + r["handle"]))
     held = sum(1 for r in statements.values() if r["status"] in ("downloaded", "compiled", "answers"))
     today = datetime.date.today().isoformat()
     out = [
@@ -72,9 +74,9 @@ def main():
         f"A member's name is a link to their English Wikipedia article where one exists ({len(wiki)} members), "
         f"found by `agent/find_wikipedia.py` and checked against the member's role.", "",
         f"The Online column links the blog, website, podcast or video that members point to in their own statements, and "
-        f"the sites they write for or that Wikipedia records ({len(online)} members), found by `agent/find_online.py` and "
-        f"`agent/find_online_elsewhere.py` (`data/online-presence.csv`); a label without a link means the statement "
-        f"mentions one but gives no address.", "",
+        f"the sites they write for or that Wikipedia records, and their X account where a source names it ({len(online)} members), "
+        f"found by `agent/find_online.py`, `agent/find_online_elsewhere.py` and `agent/find_x.py` (`data/online-presence.csv`, "
+        f"`data/x-accounts.csv`); a label without a link means the statement mentions one but gives no address.", "",
         f"Generated {today} by `agent/make_members_page.py` from `data/members.csv`, `data/statements.csv` and `data/wikipedia.csv`.", "",
     ]
     section = None

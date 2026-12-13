@@ -23,6 +23,7 @@ This is a public repo for public data about the General Synod.
 - [data/aliases.csv](data/aliases.csv): spellings of surnames used on diocesan pages that differ from the national list.
 - [data/notes.csv](data/notes.csv): why a member has no statement, by GS number.
 - [data/wikipedia.csv](data/wikipedia.csv): the English Wikipedia article about each member where one exists, found by `agent/find_wikipedia.py` (search by name, then the article's opening checked against the member's title and role; a few matches accepted or rejected by hand after reading the member's statement).
+- [data/x-accounts.csv](data/x-accounts.csv): members' X accounts with the source and evidence for each, by `agent/find_x.py`; [data/x-accounts-websearch.csv](data/x-accounts-websearch.csv) holds what web searches found, [data/x-accounts-manual.csv](data/x-accounts-manual.csv) the hand decisions.
 - [data/online-presence.csv](data/online-presence.csv): the blogs, websites, newsletters, podcasts, videos and social accounts of members, found in their own statements by `agent/find_online.py` (with the words that mention each) and in Wikidata, Wikipedia, Via Media News and Psephizo by `agent/find_online_elsewhere.py` ([data/online-elsewhere.csv](data/online-elsewhere.csv)); [data/online-presence-manual.csv](data/online-presence-manual.csv) records the decisions taken by hand.
 - [data/statements.csv](data/statements.csv): one row per elected member, with the URL, local path and SHA-256 of the statement found for them, if any.
 - [data/coverage.md](data/coverage.md): statements found per diocese.
@@ -63,6 +64,15 @@ article's external links whose host carries the member's surname, the author of 
 Psephizo, matched to members by name (a name two members share is skipped; Thinking Anglicans refuses scripted
 requests). `find_online.py` adds those rows where the statement said nothing about that site, then applies the rows
 of `data/online-presence-manual.csv` (`add` or `drop`, by address or by kind) last. Pass diocese names to limit a run to those dioceses.
+
+`agent/find_x.py` writes `data/x-accounts.csv`, members' X (Twitter) accounts from sources that need no X login:
+an address or @handle in the member's own statement, an X link on the home page of their own blog or website, an
+X link beside their name on a diocesan Synod page, the X username on their Wikidata item, the handles a web search
+found with a page naming the member (`data/x-accounts-websearch.csv`, with the page and a note), and the hand
+file `data/x-accounts-manual.csv` (`add` or `drop`). A row is `confirmed` when the member themself gives the handle
+or a page names them beside it, `likely` when the tie is indirect (a parish site's link, a see account), and `check`
+for a handle in a statement that looks like a church's. Only confirmed accounts appear on the pages. Nothing is
+read from X itself.
 Requires Python 3 with `requests`, `beautifulsoup4`, `lxml` and `pymupdf`, and `pdftotext` (poppler) and `pandoc`.
 
 ### The statements themselves

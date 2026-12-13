@@ -47,7 +47,7 @@ def wplink(w, text, cls):
     return f'<a class="{cls}" href="{h(w["url"])}" data-title="{h(w["title"])}" data-abstract="{h(w.get("abstract", ""))}"{thumb}>{h(text)}</a>'
 
 
-ONLINE_LABEL = {"blog": "Blog", "writing": "Writes at", "website": "Website", "newsletter": "Newsletter", "podcast": "Podcast", "video": "Video"}
+ONLINE_LABEL = {"blog": "Blog", "writing": "Writes at", "website": "Website", "newsletter": "Newsletter", "podcast": "Podcast", "video": "Video", "x": "X"}
 
 
 def online_link(o):
@@ -73,6 +73,9 @@ def main():
     online = {}
     for r in read("online-presence.csv"):
         if r["kind"] in ("blog", "writing", "website", "newsletter", "podcast", "video"): online.setdefault(r["gs_number"], []).append(r)
+    for r in read("x-accounts.csv"):  # the member's X account, shown when confirmed
+        if r["confidence"] == "confirmed":
+            online.setdefault(r["gs_number"], []).append(dict(kind="x", url=r["url"], title="@" + r["handle"], evidence=r["evidence"]))
     thumbs = {}
     for r in read("../docs/thumbs/index.csv") if (ROOT / "docs" / "thumbs" / "index.csv").exists() else []:
         thumbs.setdefault(r["gs_number"], []).append(r)
@@ -188,7 +191,7 @@ a.cwp {{ color:inherit; border-bottom:1px dotted var(--muted); }}
 <body>
 <header>
 <h1>General Synod 2026–2031<small>Members of the Church of England's General Synod, their election statements, and their Wikipedia articles</small></h1>
-<p class="lede">Names, GS numbers, constituencies and houses follow the Church of England's <a href="{SOURCE_PDF}">list of members</a> (October 2026). Where a diocese or the Church of England has published a candidate's election address, the statement link leads to the publisher's own copy. A linked name opens the member's Wikipedia article, and resting on it shows the article's opening lines. Constituency and House names link to their articles in the same way. The Online column links the blog, website, podcast or video a member points to in their own statement, and the sites they write for (Via Media News, Psephizo's guest posts) or that Wikipedia records; rest on it to see the evidence. Photographs come from Wikipedia and are credited below. The small page images beside each statement show its shape, not its text; rest on them for a closer look, and click to open the publisher's PDF.</p>
+<p class="lede">Names, GS numbers, constituencies and houses follow the Church of England's <a href="{SOURCE_PDF}">list of members</a> (October 2026). Where a diocese or the Church of England has published a candidate's election address, the statement link leads to the publisher's own copy. A linked name opens the member's Wikipedia article, and resting on it shows the article's opening lines. Constituency and House names link to their articles in the same way. The Online column links the blog, website, podcast or video a member points to in their own statement, the sites they write for (Via Media News, Psephizo's guest posts) or that Wikipedia records, and their X account where a source names it; rest on it to see the evidence. Photographs come from Wikipedia and are credited below. The small page images beside each statement show its shape, not its text; rest on them for a closer look, and click to open the publisher's PDF.</p>
 <div class="stats">
 <div><b>{len(members)}</b><span>members</span></div>
 <div><b>{len(statements)}</b><span>elected members</span></div>
@@ -196,7 +199,7 @@ a.cwp {{ color:inherit; border-bottom:1px dotted var(--muted); }}
 <div><b>{len(wiki)}</b><span>Wikipedia articles</span></div>
 <div><b>{len(images)}</b><span>photographs</span></div>
 <div><b>{sum(len(v) for v in thumbs.values())}</b><span>statement pages</span></div>
-<div><b>{len(online)}</b><span>with a blog, site, podcast, video or column</span></div>
+<div><b>{len(online)}</b><span>with a blog, site, podcast, video, column or X account</span></div>
 </div>
 </header>
 <main>
