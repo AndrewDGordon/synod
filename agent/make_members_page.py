@@ -59,7 +59,7 @@ def main():
     for r in read("online-presence.csv"):
         if r["kind"] in ("blog", "writing", "website", "newsletter", "podcast", "video"): online.setdefault(r["gs_number"], []).append(r)
     for r in read("x-accounts.csv"):
-        if r["confidence"] == "confirmed": online.setdefault(r["gs_number"], []).append(dict(kind="X", url=r["url"], title="@" + r["handle"]))
+        if r["confidence"] == "confirmed" and r["status"] == "live": online.setdefault(r["gs_number"], []).append(dict(kind="X", url=r["url"], title="@" + r["handle"]))
     held = sum(1 for r in statements.values() if r["status"] in ("downloaded", "compiled", "answers"))
     today = datetime.date.today().isoformat()
     out = [

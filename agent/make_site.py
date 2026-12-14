@@ -74,7 +74,7 @@ def main():
     for r in read("online-presence.csv"):
         if r["kind"] in ("blog", "writing", "website", "newsletter", "podcast", "video"): online.setdefault(r["gs_number"], []).append(r)
     for r in read("x-accounts.csv"):  # the member's X account, shown when confirmed
-        if r["confidence"] == "confirmed":
+        if r["confidence"] == "confirmed" and r["status"] == "live":
             online.setdefault(r["gs_number"], []).append(dict(kind="x", url=r["url"], title="@" + r["handle"], evidence=r["evidence"]))
     thumbs = {}
     for r in read("../docs/thumbs/index.csv") if (ROOT / "docs" / "thumbs" / "index.csv").exists() else []:

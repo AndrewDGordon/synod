@@ -6,9 +6,9 @@ Of the 410 elected members, 395 have a statement linked below. The members witho
 
 A member's name is a link to their English Wikipedia article where one exists (81 members), found by `agent/find_wikipedia.py` and checked against the member's role.
 
-The Online column links the blog, website, podcast or video that members point to in their own statements, and the sites they write for or that Wikipedia records, and their X account where a source names it (74 members), found by `agent/find_online.py`, `agent/find_online_elsewhere.py` and `agent/find_x.py` (`data/online-presence.csv`, `data/x-accounts.csv`); a label without a link means the statement mentions one but gives no address.
+The Online column links the blog, website, podcast or video that members point to in their own statements, and the sites they write for or that Wikipedia records, and their X account where a source names it (67 members), found by `agent/find_online.py`, `agent/find_online_elsewhere.py` and `agent/find_x.py` (`data/online-presence.csv`, `data/x-accounts.csv`); a label without a link means the statement mentions one but gives no address.
 
-Generated 2026-12-13 by `agent/make_members_page.py` from `data/members.csv`, `data/statements.csv` and `data/wikipedia.csv`.
+Generated 2026-12-14 by `agent/make_members_page.py` from `data/members.csv`, `data/statements.csv` and `data/wikipedia.csv`.
 
 
 ## House of Bishops
@@ -21,12 +21,12 @@ Generated 2026-12-13 by `agent/make_members_page.py` from `data/members.csv`, `d
 | 4 | [The Rt Revd Rick Simpson](https://en.wikipedia.org/wiki/Rick_Simpson_(bishop)) | Durham | Bishops |  |  |  |
 | 5 | [The Rt Revd Philip Mounstephen](https://en.wikipedia.org/wiki/Philip_Mounstephen) | Winchester | Bishops |  |  |  |
 | 6 | [The Rt Revd Michael Beasley](https://en.wikipedia.org/wiki/Michael_Beasley_(bishop)) | Bath and Wells | Bishops |  |  |  |
-| 7 | [The Rt Revd Michael Volland](https://en.wikipedia.org/wiki/Michael_Volland) | Birmingham | Bishops |  | [X](https://x.com/michael_volland) |  |
+| 7 | [The Rt Revd Michael Volland](https://en.wikipedia.org/wiki/Michael_Volland) | Birmingham | Bishops |  |  |  |
 | 8 | [The Rt Revd Philip North](https://en.wikipedia.org/wiki/Philip_North) | Blackburn | Bishops |  | [writes at Via Media News](https://viamedia.news/2020/06/07/we-cant-go-back-to-breathlessness/) |  |
 | 9 | [The Rt Revd Neil Warwick](https://en.wikipedia.org/wiki/Neil_Warwick) | Bristol | Non-voting |  |  |  |
 | 10 | [The Rt Revd Rob Saner-Haigh](https://en.wikipedia.org/wiki/Rob_Saner-Haigh) | Carlisle | Bishops |  |  |  |
 | 11 | [The Rt Revd Dr Guli Francis-Dehqani](https://en.wikipedia.org/wiki/Guli_Francis-Dehqani) | Chelmsford | Bishops |  | [writes at Via Media News](https://viamedia.news/2022/10/24/just-housing-a-christian-vision/) |  |
-| 12 | [The Rt Revd Mark Tanner](https://en.wikipedia.org/wiki/Mark_Tanner) | Chester | Bishops |  | [X](https://x.com/Northern_Bishop) |  |
+| 12 | [The Rt Revd Mark Tanner](https://en.wikipedia.org/wiki/Mark_Tanner) | Chester | Bishops |  |  |  |
 | 13 | [The Rt Revd Will Hazlewood](https://en.wikipedia.org/wiki/Will_Hazlewood) | Chichester | Non-voting |  |  |  |
 | 14 | [The Rt Revd Sophie Jelley](https://en.wikipedia.org/wiki/Sophie_Jelley) | Coventry | Bishops |  |  |  |
 | 15 | [The Rt Revd Jackie Searle](https://en.wikipedia.org/wiki/Jackie_Searle) | Derby | Non-voting |  |  |  |
@@ -35,14 +35,14 @@ Generated 2026-12-13 by `agent/make_members_page.py` from `data/members.csv`, `d
 | 18 | [The Rt Revd Mike Harrison](https://en.wikipedia.org/wiki/Mike_Harrison_(bishop)) | Exeter | Bishops |  |  |  |
 | 19 | [The Rt Revd Rachel Treweek](https://en.wikipedia.org/wiki/Rachel_Treweek) | Gloucester | Bishops |  | [writes at Via Media News](https://viamedia.news/2021/03/08/international-womens-day-choose-to-challenge/) |  |
 | 20 | [The Rt Revd Paul Davies](https://en.wikipedia.org/wiki/Paul_Davies_(bishop)) | Guildford | Non-voting |  |  |  |
-| 21 | [The Rt Revd Richard Jackson](https://en.wikipedia.org/wiki/Richard_Jackson_(bishop)) | Hereford | Bishops |  | [X](https://x.com/rickthevic22) |  |
+| 21 | [The Rt Revd Richard Jackson](https://en.wikipedia.org/wiki/Richard_Jackson_(bishop)) | Hereford | Bishops |  |  |  |
 | 22 | [The Rt Revd Toby Howarth](https://en.wikipedia.org/wiki/Toby_Howarth) | Leeds | Non-voting |  |  |  |
 | 23 | [The Rt Revd Martyn Snow](https://en.wikipedia.org/wiki/Martyn_Snow) | Leicester | Bishops |  |  |  |
 | 24 | [The Rt Revd Sarah Bullock](https://en.wikipedia.org/wiki/Sarah_Bullock) | Lichfield | Non-voting |  |  |  |
 | 25 | [The Rt Revd Nick Chamberlain](https://en.wikipedia.org/wiki/Nicholas_Chamberlain) | Lincoln | Non-voting |  |  |  |
 | 26 | [The Rt Revd Dr Ruth Worsley](https://en.wikipedia.org/wiki/Ruth_Worsley) | Liverpool | Non-voting |  | [writes at Via Media News](https://viamedia.news/2020/06/23/we-cant-go-back-to-ignoring-those-we-do-not-see/) |  |
 | 27 | [The Rt Revd David Walker](https://en.wikipedia.org/wiki/David_Walker_(bishop_of_Manchester)) | Manchester | Bishops |  | [writes at Via Media News](https://viamedia.news/2020/07/03/we-cant-go-back-even-when-we-do/), [X](https://x.com/bishmanchester) |  |
-| 28 | [The Rt Revd Helen-Ann Hartley](https://en.wikipedia.org/wiki/Helen-Ann_Hartley) | Newcastle | Bishops |  | [X](https://x.com/h_ahartley) |  |
+| 28 | [The Rt Revd Helen-Ann Hartley](https://en.wikipedia.org/wiki/Helen-Ann_Hartley) | Newcastle | Bishops |  |  |  |
 | 29 | [The Rt Revd Graham Usher](https://en.wikipedia.org/wiki/Graham_Usher_(bishop)) | Norwich | Bishops |  | [X](https://x.com/bishopnorwich) |  |
 | 30 | [The Rt Revd Gavin Collins](https://en.wikipedia.org/wiki/Gavin_Collins) | Oxford | Non-voting |  | [X](https://x.com/GavinACollins) |  |
 | 31 | [The Rt Revd Debbie Sellin](https://en.wikipedia.org/wiki/Debbie_Sellin) | Peterborough | Bishops |  |  |  |
@@ -50,7 +50,7 @@ Generated 2026-12-13 by `agent/make_members_page.py` from `data/members.csv`, `d
 | 33 | [The Rt Revd Dr Jonathan Gibbs](https://en.wikipedia.org/wiki/Jonathan_Gibbs_(bishop)) | Rochester | Bishops |  |  |  |
 | 34 | [The Rt Revd Dr Andrew Rumsey](https://en.wikipedia.org/wiki/Andrew_Rumsey) | St Albans | Bishops |  |  |  |
 | 35 | [The Rt Revd Joanne Grenfell](https://en.wikipedia.org/wiki/Joanne_Grenfell) | St Eds & Ipswich | Bishops |  |  |  |
-| 36 | [The Rt Revd Karen Gorham](https://en.wikipedia.org/wiki/Karen_Gorham) | Salisbury | Non-voting |  | [X](https://x.com/bishsherborne) |  |
+| 36 | [The Rt Revd Karen Gorham](https://en.wikipedia.org/wiki/Karen_Gorham) | Salisbury | Non-voting |  |  |  |
 | 37 | [The Rt Revd Dr Pete Wilcox](https://en.wikipedia.org/wiki/Pete_Wilcox) | Sheffield | Bishops |  | [X](https://x.com/PeteWilcox1564) |  |
 | 38 | [The Rt Revd Tricia Hillas](https://en.wikipedia.org/wiki/Tricia_Hillas) | Sodor and Man | Bishops |  |  |  |
 | 39 | [The Rt Revd Dr Rosemarie Mallett](https://en.wikipedia.org/wiki/Rosemarie_Mallett) | Southwark | Non-voting |  |  |  |
@@ -95,7 +95,7 @@ Generated 2026-12-13 by `agent/make_members_page.py` from `data/members.csv`, `d
 | 73 | The Revd Wayne Massey | Bristol | Clergy | [statement](https://d3hgrlq6yacptf.cloudfront.net/5f3ecfb22c3ee/content/pages/documents/wayne-massey-election-address.pdf) · [source page](https://bristol.anglican.org/aboutus/governance/generalsynod/) |  |  |
 | 74 | The Revd Canon Barnabas De Berry | Canterbury | Clergy | [statement](https://canterburydiocese.org/content/pages/documents/barnabas-de-berry.pdf) · [source page](https://canterburydiocese.org/our-life/our-governance/general-synod/) |  |  |
 | 75 | [The Ven Darren Miller](https://en.wikipedia.org/wiki/Darren_Miller_(priest)) | Canterbury | Clergy | [statement](https://canterburydiocese.org/content/pages/documents/darren_miller_election-address-2026.pdf) · [source page](https://canterburydiocese.org/our-life/our-governance/general-synod/) |  |  |
-| 76 | The Revd Rachel Webbley | Canterbury | Clergy | [statement](https://canterburydiocese.org/content/pages/documents/rachel-webbley.pdf) · [source page](https://canterburydiocese.org/our-life/our-governance/general-synod/) | [X](https://x.com/rachelwebbley) |  |
+| 76 | The Revd Rachel Webbley | Canterbury | Clergy | [statement](https://canterburydiocese.org/content/pages/documents/rachel-webbley.pdf) · [source page](https://canterburydiocese.org/our-life/our-governance/general-synod/) |  |  |
 | 77 | The Revd Andrew Burrell | Carlisle | Clergy | [statement](https://cofecarlisle.contentfiles.net/media/documents/document/2026/09/Andrew_Burrell_lG72CuT.pdf) · [source page](https://www.carlislediocese.org.uk/general-synod/) |  |  |
 | 78 | The Ven Stewart Fyfe | Carlisle | Clergy | [statement](https://cofecarlisle.contentfiles.net/media/documents/document/2026/09/Stewart_Fyfe.pdf) · [source page](https://www.carlislediocese.org.uk/general-synod/) |  |  |
 | 79 | The Revd Madi Simpson | Carlisle | Clergy | [statement](https://cofecarlisle.contentfiles.net/media/documents/document/2026/09/Madi_Simpson.pdf) · [source page](https://www.carlislediocese.org.uk/general-synod/) |  |  |
@@ -499,7 +499,7 @@ Generated 2026-12-13 by `agent/make_members_page.py` from `data/members.csv`, `d
 
 | GS | Name | Constituency | House | Statement | Online | Note |
 |---:|---|---|---|---|---|---|
-| 450 | [The Revd Dr Helen Dawes](https://en.wikipedia.org/wiki/Helen_Dawes) | Universities and TEIs | Clergy | [pages 1-1 of compiled PDF](https://www.churchofengland.org/sites/default/files/2026-10/elected-utei-election-addresses_0.pdf) · [source page](https://www.churchofengland.org/national-bodies/general-synod/elections-synod/general-synod-election-results-2026) | [X](https://x.com/revhelend) |  |
+| 450 | [The Revd Dr Helen Dawes](https://en.wikipedia.org/wiki/Helen_Dawes) | Universities and TEIs | Clergy | [pages 1-1 of compiled PDF](https://www.churchofengland.org/sites/default/files/2026-10/elected-utei-election-addresses_0.pdf) · [source page](https://www.churchofengland.org/national-bodies/general-synod/elections-synod/general-synod-election-results-2026) |  |  |
 | 451 | [The Revd Dr Sean Doherty](https://en.wikipedia.org/wiki/Sean_Doherty_(ethicist)) | Universities and TEIs | Clergy | [pages 2-3 of compiled PDF](https://www.churchofengland.org/sites/default/files/2026-10/elected-utei-election-addresses_0.pdf) · [source page](https://www.churchofengland.org/national-bodies/general-synod/elections-synod/general-synod-election-results-2026) | [writes at Via Media News](https://viamedia.news/2024/07/05/trust-and-training/) |  |
 | 452 | The Revd Dr Steffan Mathias | Universities and TEIs | Clergy | [pages 4-4 of compiled PDF](https://www.churchofengland.org/sites/default/files/2026-10/elected-utei-election-addresses_0.pdf) · [source page](https://www.churchofengland.org/national-bodies/general-synod/elections-synod/general-synod-election-results-2026) |  |  |
 | 453 | The Revd Dr Mark Smith | Universities and TEIs | Clergy | [pages 6-6 of compiled PDF](https://www.churchofengland.org/sites/default/files/2026-10/elected-utei-election-addresses_0.pdf) · [source page](https://www.churchofengland.org/national-bodies/general-synod/elections-synod/general-synod-election-results-2026) |  |  |
@@ -526,7 +526,7 @@ Generated 2026-12-13 by `agent/make_members_page.py` from `data/members.csv`, `d
 
 | GS | Name | Constituency | House | Statement | Online | Note |
 |---:|---|---|---|---|---|---|
-| 462 | [Dame Caroline Spelman](https://en.wikipedia.org/wiki/Caroline_Spelman) | Ex Officio | Laity |  | [website](http://carolinespelman.com/), [X](https://x.com/spelmanc) |  |
+| 462 | [Dame Caroline Spelman](https://en.wikipedia.org/wiki/Caroline_Spelman) | Ex Officio | Laity |  | [website](http://carolinespelman.com/) |  |
 | 463 | Mr Peter Doyle | Archbishops' Council | Laity |  |  |  |
 | 464 | Mr Mark Sheard | Archbishops' Council | Laity |  |  |  |
 | 465 | Mrs Julie Jones | Archbishops' Council | Laity |  |  |  |

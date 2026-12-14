@@ -11,6 +11,9 @@ Writes data/x-accounts.csv, one row per member and handle, from:
   websearch  data/x-accounts-websearch.csv, the handles a web search found with a page that names the member beside
              the handle (gs_number,name,handle,confidence,evidence_url,evidence_note), kept at the confidence given
   manual     data/x-accounts-manual.csv: gs_number,handle,action,note (add or drop)
+Status: each handle is asked of X's public oEmbed endpoint (the embed-a-profile service, no login), which answers
+for a live account and 404s for one that was closed, renamed or never existed; closed accounts stay in the file
+with status 'closed' and leave the pages. --no-audit keeps the previous statuses.
 Confidence: 'confirmed' when the member themself gives the handle (statement, own site, Wikidata, manual) and the
 handle or the surrounding text carries their name; 'likely' for a diocesan page naming them beside the link, or a
 member's own source whose handle does not carry their name (it may be their parish's account); the rows marked
@@ -28,7 +31,8 @@ MANUAL = DATA / "x-accounts-manual.csv"
 WEBSEARCH = DATA / "x-accounts-websearch.csv"
 DIOCESES = DATA / "x-accounts-dioceses.csv"  # the diocesan pages' rows, kept so a rerun can skip that slow scan
 TEXT = ROOT / "statements" / "text"
-FIELDS = ["gs_number", "name", "constituency", "handle", "url", "source", "evidence", "confidence", "checked"]
+FIELDS = ["gs_number", "name", "constituency", "handle", "url", "source", "evidence", "confidence", "status", "checked"]
+OEMBED = "https://publish.twitter.com/oembed?url=https://twitter.com/{}"  # X's public oEmbed endpoint: 200 for a live account, 404 for none
 TODAY = datetime.date.today().isoformat()
 X_URL = re.compile(r"https?://(?:www\.|mobile\.)?(?:x\.com|twitter\.com)/(?:#!/)?@?([A-Za-z0-9_]{1,15})(?![A-Za-z0-9_])", re.I)
 AT = re.compile(r"(?<![\w.\-/])@([A-Za-z0-9_]{2,15})\b(?!\.[a-z]{2,})")
@@ -198,11 +202,22 @@ def main():
     for r in sorted(rows, key=lambda r: rank[r["confidence"]]):
         best.setdefault((r["gs_number"], r["handle"].lower()), r)
     rows = sorted(best.values(), key=lambda r: (int(r["gs_number"]), rank[r["confidence"]], r["handle"].lower()))
+    previous = {r["handle"].lower(): r.get("status", "") for r in read_csv(OUT)} if OUT.exists() else {}
+    status = {} if "--no-audit" not in sys.argv else previous
+    for r in rows:
+        h = r["handle"].lower()
+        if h not in status:
+            st, ct, body = fetch(OEMBED.format(r["handle"]), timeout=25, sleep=1.0)
+            status[h] = "live" if st == 200 else "closed" if st == 404 else previous.get(h) or "unchecked"
+            if status[h] != "live": log(f"  {status[h]} ({st}): @{r['handle']} {r['name']}")
+        r["status"] = status[h]
     write_csv(OUT, rows, FIELDS)
     from collections import Counter
     c = Counter(r["confidence"] for r in rows)
+    live = [r for r in rows if r["status"] == "live"]
     print(f"wrote {OUT.relative_to(ROOT)}: {len(rows)} handles for {len({r['gs_number'] for r in rows})} members; "
-          + ", ".join(f"{k} {c[k]}" for k in rank if c[k]) + "; sources " + ", ".join(f"{s} {n}" for s, n in sorted(Counter(r['source'] for r in rows).items())))
+          + ", ".join(f"{k} {c[k]}" for k in rank if c[k]) + f"; live {len(live)}, closed {sum(r['status'] == 'closed' for r in rows)}, "
+          f"unchecked {sum(r['status'] == 'unchecked' for r in rows)}; sources " + ", ".join(f"{s} {n}" for s, n in sorted(Counter(r['source'] for r in rows).items())))
 
 
 if __name__ == "__main__":

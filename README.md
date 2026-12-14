@@ -71,8 +71,10 @@ X link beside their name on a diocesan Synod page, the X username on their Wikid
 found with a page naming the member (`data/x-accounts-websearch.csv`, with the page and a note), and the hand
 file `data/x-accounts-manual.csv` (`add` or `drop`). A row is `confirmed` when the member themself gives the handle
 or a page names them beside it, `likely` when the tie is indirect (a parish site's link, a see account), and `check`
-for a handle in a statement that looks like a church's. Only confirmed accounts appear on the pages. Nothing is
-read from X itself.
+for a handle in a statement that looks like a church's. Each handle is then asked of X's public oEmbed endpoint
+(the embed-a-profile service, no login), which answers for a live account and 404s for a closed, renamed or
+unknown one; closed accounts stay in the file with status `closed`. Only confirmed, live accounts appear on the
+pages.
 Requires Python 3 with `requests`, `beautifulsoup4`, `lxml` and `pymupdf`, and `pdftotext` (poppler) and `pandoc`.
 
 ### The statements themselves
