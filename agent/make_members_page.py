@@ -60,6 +60,10 @@ def main():
         if r["kind"] in ("blog", "writing", "website", "newsletter", "podcast", "video"): online.setdefault(r["gs_number"], []).append(r)
     for r in read("x-accounts.csv"):
         if r["confidence"] == "confirmed" and r["status"] == "live": online.setdefault(r["gs_number"], []).append(dict(kind="X", url=r["url"], title="@" + r["handle"]))
+    roles, groups, contact_for = {}, read("groups.csv"), {}
+    for r in read("roles.csv"): roles.setdefault(r["gs_number"], []).append(r)
+    for g in groups:
+        if g["contact_gs"]: contact_for.setdefault(g["contact_gs"], []).append(g)
     held = sum(1 for r in statements.values() if r["status"] in ("downloaded", "compiled", "answers"))
     today = datetime.date.today().isoformat()
     out = [
@@ -77,6 +81,7 @@ def main():
         f"the sites they write for or that Wikipedia records, and their X account where a source names it ({len(online)} members), "
         f"found by `agent/find_online.py`, `agent/find_online_elsewhere.py` and `agent/find_x.py` (`data/online-presence.csv`, "
         f"`data/x-accounts.csv`); a label without a link means the statement mentions one but gives no address.", "",
+        f"The Note column also records offices a member holds (`data/roles.csv`) and the Synod groups they are the contact for; the groups are listed at the end.", "",
         f"Generated {today} by `agent/make_members_page.py` from `data/members.csv`, `data/statements.csv` and `data/wikipedia.csv`.", "",
     ]
     section = None
@@ -91,7 +96,19 @@ def main():
         w = wiki.get(m["gs_number"])
         if w: name = f"[{name}]({w['url']})"
         web = ", ".join(f"[{'writes at ' + o['title'].split(' (')[0] if o['kind'] == 'writing' else o['kind']}]({o['url']})" if o["url"] else o["kind"] for o in online.get(m["gs_number"], []))
-        out.append(f"| {m['gs_number']} | {name} | {esc(m['constituency'])} | {m['house']} | {statement_cell(r)} | {web} | {note_cell(r)} |")
+        extra = [f"{x['role']} ({x['how']}, {x['since']})" for x in roles.get(m["gs_number"], [])] + [f"contact for {g['short']}" for g in contact_for.get(m["gs_number"], [])]
+        note = "; ".join(x for x in [note_cell(r)] + extra if x)
+        out.append(f"| {m['gs_number']} | {name} | {esc(m['constituency'])} | {m['house']} | {statement_cell(r)} | {web} | {esc(note)} |")
+    by_gs = {m["gs_number"]: m for m in members}
+    out += ["", "## Synod groups", "",
+            "The groups that members form across the Synod, as the Synod Office described them to members in December 2026 ahead of a "
+            "briefing in January (`data/groups.csv`); the list is not exhaustive. The groups' email addresses are not published here.", "",
+            "| Group | About | Website | Contact |", "|---|---|---|---|"]
+    for g in groups:
+        c = by_gs.get(g["contact_gs"])
+        contact = f"{c['title']} {c['first_name']} {c['last_name']} (GS {c['gs_number']})".strip() if c else ""
+        site = f"[{re.sub(r'^https?://(www.)?', '', g['website']).split('/')[0]}]({g['website']})" if g["website"] else ""
+        out.append(f"| {esc(g['group'])}{' (' + g['short'] + ')' if g['short'].lower() not in g['group'].lower() else ''} | {esc(g['description'])} | {site} | {esc(contact)} |")
     (ROOT / "members.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"wrote members.md: {len(members)} members, {held} statements linked")
 

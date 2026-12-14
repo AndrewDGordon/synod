@@ -50,6 +50,15 @@ def wplink(w, text, cls):
 ONLINE_LABEL = {"blog": "Blog", "writing": "Writes at", "website": "Website", "newsletter": "Newsletter", "podcast": "Podcast", "video": "Video", "x": "X"}
 
 
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def host_label(url):
+    host = re.sub(r"^https?://(www\.)?", "", url).split("/")[0]
+    return "Charity Commission register" if "charitycommission" in host else host
+
+
 def online_link(o):
     """A labelled link to a blog, website, podcast or video the member mentions, or the label alone when no address was given."""
     label = ONLINE_LABEL.get(o["kind"], o["kind"].title())
@@ -76,6 +85,10 @@ def main():
     for r in read("x-accounts.csv"):  # the member's X account, shown when confirmed
         if r["confidence"] == "confirmed" and r["status"] == "live":
             online.setdefault(r["gs_number"], []).append(dict(kind="x", url=r["url"], title="@" + r["handle"], evidence=r["evidence"]))
+    roles, groups, contact_for = {}, read("groups.csv"), {}
+    for r in read("roles.csv"): roles.setdefault(r["gs_number"], []).append(r)
+    for g in groups:
+        if g["contact_gs"]: contact_for.setdefault(g["contact_gs"], []).append(g)
     thumbs = {}
     for r in read("../docs/thumbs/index.csv") if (ROOT / "docs" / "thumbs" / "index.csv").exists() else []:
         thumbs.setdefault(r["gs_number"], []).append(r)
@@ -109,8 +122,13 @@ def main():
         note = note_text(r)
         elected = "yes" if r else "no"
         has = "yes" if r and r["status"] in ("downloaded", "compiled", "answers") else "no"
-        search = " ".join([name, m["constituency"], m["house"], gs]).lower()
-        rows.append(f'<tr data-house="{h(m["house"])}" data-const="{h(m["constituency"])}" data-elected="{elected}" data-statement="{has}" data-search="{h(search)}">'
+        # offices the member holds and Synod groups they are the contact for, as chips under the name
+        chips = "".join(f'<span class="role" title="{h(x["body"] + "; " + x["how"] + ", " + x["since"] + ". " + x["source"])}">{h(x["role"])}</span>' for x in roles.get(gs, []))
+        chips += "".join(f'<a class="role grp" href="#group-{slug(g["short"])}" title="{h(g["group"])}">Contact for {h(g["short"])}</a>' for g in contact_for.get(gs, []))
+        if chips: name_html += f'<div class="roles">{chips}</div>'
+        search = " ".join([name, m["constituency"], m["house"], gs] + [x["role"] for x in roles.get(gs, [])]
+                          + [g["short"] + " " + g["group"] for g in contact_for.get(gs, [])]).lower()
+        rows.append(f'<tr id="gs-{gs}" data-house="{h(m["house"])}" data-const="{h(m["constituency"])}" data-elected="{elected}" data-statement="{has}" data-search="{h(search)}">'
                     f'<td class="photo">{photo}</td><td class="gs">{gs}</td><td class="name">{name_html}</td>'
                     f'<td>{const_html}</td><td>{house_html}</td><td class="st">{st}</td><td class="web">{web}</td><td class="note">{h(note)}</td></tr>')
 
@@ -121,6 +139,16 @@ def main():
         credits.append(f'<li><a href="{h(im["file_page"] or im["thumb_url"])}">{h(who)}</a>: {h(im["artist"]) or "unknown author"}, {lic}</li>')
 
     options = "".join(f'<option value="{h(c)}">{h(c)}</option>' for c in constituencies)
+    by_gs = {m["gs_number"]: m for m in members}
+    cards = []
+    for g in groups:
+        c = by_gs.get(g["contact_gs"])
+        contact = (f'Contact: <a href="#gs-{c["gs_number"]}">{h(" ".join(x for x in (c["title"], c["first_name"], c["last_name"]) if x))}</a>'
+                   f' ({h(c["constituency"])}, {h(c["house"])})' if c else "")
+        site = f'<a href="{h(g["website"])}">{h(host_label(g["website"]))}</a>' if g["website"] else ""
+        links = " · ".join(x for x in (site, contact) if x)
+        cards.append(f'<article class="group" id="group-{slug(g["short"])}"><h3>{h(g["group"])}{" <small>(" + h(g["short"]) + ")</small>" if g["short"].lower() not in g["group"].lower() else ""}</h3>'
+                     f'<p>{h(g["description"])}</p>{"<p class=links>" + links + "</p>" if links else ""}</article>')
     page = f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -167,6 +195,19 @@ td.web {{ white-space:nowrap; }}
 .web {{ display:inline-block; background:var(--chip); border-radius:6px; padding:1px 8px; font-family:system-ui, sans-serif; font-size:.8rem; margin:1px 2px 1px 0; }}
 span.web {{ color:var(--muted); cursor:help; }}
 td.note {{ color:var(--muted); font-size:.85rem; max-width:34ch; }}
+.roles {{ margin-top:2px; }}
+.role {{ display:inline-block; background:var(--accent); color:var(--bg); border-radius:6px; padding:0 7px; font:600 .72rem/1.5 system-ui, sans-serif; margin:1px 2px 1px 0; cursor:help; }}
+a.role.grp {{ background:var(--chip); color:var(--accent); cursor:pointer; }}
+section.groups {{ padding:0 16px 8px; max-width:1200px; margin:0 auto; }}
+section.groups h2 {{ font-size:1.3rem; margin:28px 0 4px; }}
+section.groups p.lede {{ margin-top:0; font-size:.95rem; }}
+.cards {{ display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:12px; }}
+article.group {{ background:var(--row); border:1px solid var(--line); border-radius:8px; padding:10px 14px; }}
+article.group h3 {{ margin:0 0 4px; font-size:1.02rem; }}
+article.group h3 small {{ color:var(--muted); font-weight:normal; font-size:.85rem; }}
+article.group p {{ margin:4px 0; font-size:.92rem; }}
+article.group p.links {{ font-family:system-ui, sans-serif; font-size:.85rem; }}
+tr:target td {{ background:var(--chip); }}
 td.st {{ white-space:nowrap; }}
 a.thumbs {{ display:inline-flex; gap:3px; vertical-align:middle; margin-right:8px; }}
 a.thumbs img {{ height:50px; width:auto; border:1px solid var(--line); border-radius:2px; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.12); }}
@@ -191,7 +232,7 @@ a.cwp {{ color:inherit; border-bottom:1px dotted var(--muted); }}
 <body>
 <header>
 <h1>General Synod 2026–2031<small>Members of the Church of England's General Synod, their election statements, and their Wikipedia articles</small></h1>
-<p class="lede">Names, GS numbers, constituencies and houses follow the Church of England's <a href="{SOURCE_PDF}">list of members</a> (October 2026). Where a diocese or the Church of England has published a candidate's election address, the statement link leads to the publisher's own copy. A linked name opens the member's Wikipedia article, and resting on it shows the article's opening lines. Constituency and House names link to their articles in the same way. The Online column links the blog, website, podcast or video a member points to in their own statement, the sites they write for (Via Media News, Psephizo's guest posts) or that Wikipedia records, and their X account where a source names it; rest on it to see the evidence. Photographs come from Wikipedia and are credited below. The small page images beside each statement show its shape, not its text; rest on them for a closer look, and click to open the publisher's PDF.</p>
+<p class="lede">Names, GS numbers, constituencies and houses follow the Church of England's <a href="{SOURCE_PDF}">list of members</a> (October 2026). Where a diocese or the Church of England has published a candidate's election address, the statement link leads to the publisher's own copy. A linked name opens the member's Wikipedia article, and resting on it shows the article's opening lines. Constituency and House names link to their articles in the same way. The Online column links the blog, website, podcast or video a member points to in their own statement, the sites they write for (Via Media News, Psephizo's guest posts) or that Wikipedia records, and their X account where a source names it; rest on it to see the evidence. Offices a member holds, and the Synod groups they are the contact for, appear under the name; the groups are described below the table. Photographs come from Wikipedia and are credited below. The small page images beside each statement show its shape, not its text; rest on them for a closer look, and click to open the publisher's PDF.</p>
 <div class="stats">
 <div><b>{len(members)}</b><span>members</span></div>
 <div><b>{len(statements)}</b><span>elected members</span></div>
@@ -220,6 +261,13 @@ a.cwp {{ color:inherit; border-bottom:1px dotted var(--muted); }}
 </tbody>
 </table>
 </div>
+<section class="groups" id="groups">
+<h2>Synod groups</h2>
+<p class="lede">The groups that members form across the Synod, as the Synod Office described them to members in December 2026 ahead of a briefing in January; the list is not exhaustive. Each card links the group's own website where it has one, and the member it named as its contact; the groups' email addresses are not published here.</p>
+<div class="cards">
+{chr(10).join(cards)}
+</div>
+</section>
 </main>
 <footer>
 <p>Data and code: <a href="{REPO}">github.com/AndrewDGordon/synod</a>. Generated {today}. The statements belong to their authors and publishers and are linked, not copied. Members who sit by office, appointment or co-option were not elected and have no statements; the note column says why an elected member has none.</p>
