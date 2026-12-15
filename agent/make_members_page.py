@@ -64,6 +64,7 @@ def main():
     for r in read("roles.csv"): roles.setdefault(r["gs_number"], []).append(r)
     for g in groups:
         if g["contact_gs"]: contact_for.setdefault(g["contact_gs"], []).append(g)
+    by_gs = {m["gs_number"]: m for m in members}
     held = sum(1 for r in statements.values() if r["status"] in ("downloaded", "compiled", "answers"))
     today = datetime.date.today().isoformat()
     out = [
@@ -96,10 +97,24 @@ def main():
         w = wiki.get(m["gs_number"])
         if w: name = f"[{name}]({w['url']})"
         web = ", ".join(f"[{'writes at ' + o['title'].split(' (')[0] if o['kind'] == 'writing' else o['kind']}]({o['url']})" if o["url"] else o["kind"] for o in online.get(m["gs_number"], []))
-        extra = [f"{x['role']} ({x['how']}, {x['since']})" for x in roles.get(m["gs_number"], [])] + [f"contact for {g['short']}" for g in contact_for.get(m["gs_number"], [])]
+        extra = [f"{x['role']} ({x['how']}, {x['since']})" if x["kind"] == "office" else f"{x['role']} (elected by the {x['elected_by']}, {x['since']})" for x in roles.get(m["gs_number"], [])] + [f"contact for {g['short']}" for g in contact_for.get(m["gs_number"], [])]
         note = "; ".join(x for x in [note_cell(r)] + extra if x)
         out.append(f"| {m['gs_number']} | {name} | {esc(m['constituency'])} | {m['house']} | {statement_cell(r)} | {web} | {esc(note)} |")
-    by_gs = {m["gs_number"]: m for m in members}
+    committees = {}
+    for xs in roles.values():
+        for x in xs:
+            if x["kind"] == "committee": committees.setdefault(x["body"], []).append(x)
+    out += ["", "## Officers and committees", "",
+            "The officers, and the committee seats the Synod and its Houses filled by election in November and December 2026 "
+            "(`data/roles.csv`). Each committee also has appointed and ex officio members, not listed here.", "",
+            "| Position | Member | Elected by |", "|---|---|---|"]
+    nm = lambda g: f"{by_gs[g]['title']} {by_gs[g]['first_name']} {by_gs[g]['last_name']} (GS {g})".strip()
+    for xs in roles.values():
+        for x in xs:
+            if x["kind"] == "office": out.append(f"| {esc(x['role'])} | {esc(nm(x['gs_number']))} | {esc(x['how'])} |")
+    for c in sorted(committees):
+        for x in sorted(committees[c], key=lambda x: (x["elected_by"], int(x["gs_number"]))):
+            out.append(f"| {esc(c)} | {esc(nm(x['gs_number']))} | {esc(x['elected_by'])} |")
     out += ["", "## Synod groups", "",
             "The groups that members form across the Synod, as the Synod Office described them to members in December 2026 ahead of a "
             "briefing in January (`data/groups.csv`); the list is not exhaustive. The groups' email addresses are not published here.", "",

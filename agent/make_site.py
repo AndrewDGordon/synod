@@ -50,6 +50,11 @@ def wplink(w, text, cls):
 ONLINE_LABEL = {"blog": "Blog", "writing": "Writes at", "website": "Website", "newsletter": "Newsletter", "podcast": "Podcast", "video": "Video", "x": "X"}
 
 
+def role_tip(x):
+    if x["kind"] == "committee": return f"Elected by the {x['elected_by']}, {x['since']}. {x['source']}"
+    return f"{x['body']}; {x['how']}, {x['since']}. {x['source']}"
+
+
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
@@ -123,12 +128,13 @@ def main():
         elected = "yes" if r else "no"
         has = "yes" if r and r["status"] in ("downloaded", "compiled", "answers") else "no"
         # offices the member holds and Synod groups they are the contact for, as chips under the name
-        chips = "".join(f'<span class="role" title="{h(x["body"] + "; " + x["how"] + ", " + x["since"] + ". " + x["source"])}">{h(x["role"])}</span>' for x in roles.get(gs, []))
+        chips = "".join(f'<span class="role{" cttee" if x["kind"] == "committee" else ""}" title="{h(role_tip(x))}">{h(x["role"])}</span>' for x in roles.get(gs, []))
         chips += "".join(f'<a class="role grp" href="#group-{slug(g["short"])}" title="{h(g["group"])}">Contact for {h(g["short"])}</a>' for g in contact_for.get(gs, []))
         if chips: name_html += f'<div class="roles">{chips}</div>'
         search = " ".join([name, m["constituency"], m["house"], gs] + [x["role"] for x in roles.get(gs, [])]
                           + [g["short"] + " " + g["group"] for g in contact_for.get(gs, [])]).lower()
-        rows.append(f'<tr id="gs-{gs}" data-house="{h(m["house"])}" data-const="{h(m["constituency"])}" data-elected="{elected}" data-statement="{has}" data-search="{h(search)}">'
+        cttees = "|".join(x["body"] for x in roles.get(gs, []) if x["kind"] == "committee")
+        rows.append(f'<tr id="gs-{gs}" data-cttee="{h(cttees)}" data-house="{h(m["house"])}" data-const="{h(m["constituency"])}" data-elected="{elected}" data-statement="{has}" data-search="{h(search)}">'
                     f'<td class="photo">{photo}</td><td class="gs">{gs}</td><td class="name">{name_html}</td>'
                     f'<td>{const_html}</td><td>{house_html}</td><td class="st">{st}</td><td class="web">{web}</td><td class="note">{h(note)}</td></tr>')
 
@@ -140,6 +146,23 @@ def main():
 
     options = "".join(f'<option value="{h(c)}">{h(c)}</option>' for c in constituencies)
     by_gs = {m["gs_number"]: m for m in members}
+    # officers and committees: the offices, then one card per committee with its members by the house that elected them
+    officers = [x for xs in roles.values() for x in xs if x["kind"] == "office"]
+    def who(gs):
+        c = by_gs[gs]
+        return (f'<a href="#gs-{gs}">{h(" ".join(x for x in (c["title"], c["first_name"], c["last_name"]) if x))}</a>'
+                f' <span class="mut">({h(c["constituency"])})</span>')
+    ccards = ['<article class="group"><h3>Officers</h3><ul>' + "".join(f'<li>{h(x["role"])}: {who(x["gs_number"])}</li>' for x in officers) + '</ul></article>']
+    committees = {}
+    for xs in roles.values():
+        for x in xs:
+            if x["kind"] == "committee": committees.setdefault(x["body"], {}).setdefault(x["elected_by"], []).append(x["gs_number"])
+    order = ["House of Bishops", "House of Clergy", "House of Laity", "General Synod"]
+    for c in sorted(committees):
+        parts = "".join(f'<li><span class="mut">Elected by the {h(b)}:</span> {", ".join(who(g) for g in sorted(committees[c][b], key=int))}</li>'
+                        for b in sorted(committees[c], key=order.index))
+        ccards.append(f'<article class="group" id="cttee-{slug(c)}"><h3>{h(c)}</h3><p class="mut">Elected members, December 2026</p><ul>{parts}</ul></article>')
+    cttee_options = "".join(f'<option value="{h(c)}">{h(c)}</option>' for c in sorted(committees))
     cards = []
     for g in groups:
         c = by_gs.get(g["contact_gs"])
@@ -197,6 +220,9 @@ span.web {{ color:var(--muted); cursor:help; }}
 td.note {{ color:var(--muted); font-size:.85rem; max-width:34ch; }}
 .roles {{ margin-top:2px; }}
 .role {{ display:inline-block; background:var(--accent); color:var(--bg); border-radius:6px; padding:0 7px; font:600 .72rem/1.5 system-ui, sans-serif; margin:1px 2px 1px 0; cursor:help; }}
+.role.cttee {{ background:transparent; color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }}
+article.group ul {{ margin:4px 0; padding-left:18px; font-size:.92rem; }}
+.mut {{ color:var(--muted); }}
 a.role.grp {{ background:var(--chip); color:var(--accent); cursor:pointer; }}
 section.groups {{ padding:0 16px 8px; max-width:1200px; margin:0 auto; }}
 section.groups h2 {{ font-size:1.3rem; margin:28px 0 4px; }}
@@ -232,7 +258,7 @@ a.cwp {{ color:inherit; border-bottom:1px dotted var(--muted); }}
 <body>
 <header>
 <h1>General Synod 2026–2031<small>Members of the Church of England's General Synod, their election statements, and their Wikipedia articles</small></h1>
-<p class="lede">Names, GS numbers, constituencies and houses follow the Church of England's <a href="{SOURCE_PDF}">list of members</a> (October 2026). Where a diocese or the Church of England has published a candidate's election address, the statement link leads to the publisher's own copy. A linked name opens the member's Wikipedia article, and resting on it shows the article's opening lines. Constituency and House names link to their articles in the same way. The Online column links the blog, website, podcast or video a member points to in their own statement, the sites they write for (Via Media News, Psephizo's guest posts) or that Wikipedia records, and their X account where a source names it; rest on it to see the evidence. Offices a member holds, and the Synod groups they are the contact for, appear under the name; the groups are described below the table. Photographs come from Wikipedia and are credited below. The small page images beside each statement show its shape, not its text; rest on them for a closer look, and click to open the publisher's PDF.</p>
+<p class="lede">Names, GS numbers, constituencies and houses follow the Church of England's <a href="{SOURCE_PDF}">list of members</a> (October 2026). Where a diocese or the Church of England has published a candidate's election address, the statement link leads to the publisher's own copy. A linked name opens the member's Wikipedia article, and resting on it shows the article's opening lines. Constituency and House names link to their articles in the same way. The Online column links the blog, website, podcast or video a member points to in their own statement, the sites they write for (Via Media News, Psephizo's guest posts) or that Wikipedia records, and their X account where a source names it; rest on it to see the evidence. Offices a member holds, the committee seats they were elected to, and the Synod groups they are the contact for appear under the name; the officers, committees and groups are set out below the table. Photographs come from Wikipedia and are credited below. The small page images beside each statement show its shape, not its text; rest on them for a closer look, and click to open the publisher's PDF.</p>
 <div class="stats">
 <div><b>{len(members)}</b><span>members</span></div>
 <div><b>{len(statements)}</b><span>elected members</span></div>
@@ -248,6 +274,7 @@ a.cwp {{ color:inherit; border-bottom:1px dotted var(--muted); }}
 <input type="search" id="q" placeholder="Search name, diocese or GS number" aria-label="Search">
 <select id="house" aria-label="House"><option value="">All houses</option><option>Bishops</option><option>Clergy</option><option>Laity</option><option>Non-voting</option></select>
 <select id="const" aria-label="Constituency"><option value="">All constituencies</option>{options}</select>
+<select id="cttee" aria-label="Committee"><option value="">All committees</option>{cttee_options}</select>
 <label><input type="checkbox" id="withst"> with a statement</label>
 <label><input type="checkbox" id="withwp"> on Wikipedia</label>
 <label><input type="checkbox" id="withweb"> with a blog or site</label>
@@ -261,6 +288,13 @@ a.cwp {{ color:inherit; border-bottom:1px dotted var(--muted); }}
 </tbody>
 </table>
 </div>
+<section class="groups" id="committees">
+<h2>Officers and committees</h2>
+<p class="lede">The officers of the Houses and Convocations, and the seats on the Synod's committees that the Synod and its Houses filled by election in November and December 2026, as the Synod Office reported them to members. Each committee also has appointed and ex officio members, its chair among them, who are not listed here; the Church of England's page on <a href="https://www.churchofengland.org/about/leadership-and-governance/general-synod/elections-and-appointments-committees">elections and appointments to committees</a> records them and the vacancies the Appointments Committee is filling.</p>
+<div class="cards">
+{chr(10).join(ccards)}
+</div>
+</section>
 <section class="groups" id="groups">
 <h2>Synod groups</h2>
 <p class="lede">The groups that members form across the Synod, as the Synod Office described them to members in December 2026 ahead of a briefing in January; the list is not exhaustive. Each card links the group's own website where it has one, and the member it named as its contact; the groups' email addresses are not published here.</p>
@@ -303,19 +337,19 @@ a.cwp {{ color:inherit; border-bottom:1px dotted var(--muted); }}
   }});
   card.addEventListener('mouseenter',()=>clearTimeout(hideTimer)); card.addEventListener('mouseleave',hide);
   document.addEventListener('keydown',e=>{{ if(e.key==='Escape'){{card.classList.remove('show');}} }});
-  const q=document.getElementById('q'), house=document.getElementById('house'), cst=document.getElementById('const'),
+  const q=document.getElementById('q'), house=document.getElementById('house'), cst=document.getElementById('const'), ctt=document.getElementById('cttee'),
         withst=document.getElementById('withst'), withwp=document.getElementById('withwp'), withweb=document.getElementById('withweb'), count=document.getElementById('count'),
         tbody=document.querySelector('#t tbody'), rows=[...tbody.rows];
   function apply(){{
     const s=q.value.trim().toLowerCase(), hv=house.value, cv=cst.value; let n=0;
     for(const r of rows){{
-      const ok=(!s||r.dataset.search.includes(s))&&(!hv||r.dataset.house===hv)&&(!cv||r.dataset.const===cv)
+      const ok=(!s||r.dataset.search.includes(s))&&(!hv||r.dataset.house===hv)&&(!cv||r.dataset.const===cv)&&(!ctt.value||r.dataset.cttee.split('|').includes(ctt.value))
         &&(!withst.checked||r.dataset.statement==='yes')&&(!withwp.checked||r.querySelector('a.wp'))&&(!withweb.checked||r.querySelector('a.web, span.web'));
       r.classList.toggle('hide',!ok); if(ok)n++;
     }}
     count.textContent=n+' of '+rows.length;
   }}
-  [q,house,cst,withst,withwp,withweb].forEach(e=>e.addEventListener('input',apply));
+  [q,house,cst,ctt,withst,withwp,withweb].forEach(e=>e.addEventListener('input',apply));
   let dir=1, key='gs';
   document.querySelectorAll('thead th[data-k]').forEach(th=>th.addEventListener('click',()=>{{
     const k=th.dataset.k; dir = (k===key)?-dir:1; key=k;
