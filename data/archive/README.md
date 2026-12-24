@@ -11,6 +11,7 @@ December 2026. Edit these files, then run `python3 agent/make_safeguarding.py` t
 | `votes.csv` | House in a counted vote: totals only, never names |
 | `documents.csv` | source document: a link to the Church of England's copy. No PDFs are kept here |
 | `questions.csv` | question on safeguarding, with its page in the PDF |
+| `summary.csv` | entry in the "At a glance" timeline, with a short label. `date` is needed only when the item has none; `place` puts the label above or below the line |
 | `issues.csv` | issue label |
 | `item-issues.csv` | label on an item |
 

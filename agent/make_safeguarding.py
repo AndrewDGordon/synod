@@ -44,6 +44,7 @@ docs = {d["doc"]: d for d in rows("documents.csv")}
 items = rows("items.csv")
 issues = {i["issue"]: i for i in rows("issues.csv")}
 questions = rows("questions.csv")
+summary = rows("summary.csv")
 votes = defaultdict(dict)
 for v in rows("votes.csv"):
     votes[v["item"]][v["house"]] = v
@@ -80,6 +81,11 @@ for k, ts in tags.items():
 for q in questions:
     if q["source"] not in docs or (q["issue"] != "other" and q["issue"] not in issues):
         errors.append(f"question {q['session']} {q['number']}: bad source or issue")
+for m in summary:
+    if m["item"] not in by_id or m["issue"] not in tags[m["item"]]:
+        errors.append(f"summary {m['item']}: unknown item, or not labelled {m['issue']}")
+    elif not (m["date"] or by_id[m["item"]]["date"]):
+        errors.append(f"summary {m['item']}: no date")
 if errors:
     sys.exit("\n".join(errors))
 
@@ -190,6 +196,41 @@ def card(i):
     return "".join(out)
 
 
+# --- visual timeline ---------------------------------------------------------
+# One lane per issue on a true time scale. On a narrow screen the same list is
+# laid out down the page instead (see the CSS), so nothing scrolls sideways.
+T0, T1 = date(2025, 1, 20), date(2027, 1, 20)
+MARK = {"motion": "decided", "deemed": "decided", "presentation": "shown", "paper": "shown", "milestone": "outside"}
+
+
+def when(d):
+    p = [int(x) for x in d.split("-")]
+    return date(p[0], p[1], p[2] if len(p) > 2 else 12)
+
+
+def x(d):
+    return round(100 * (when(d) - T0).days / (T1 - T0).days, 2)
+
+
+def moment_li(m):
+    i = by_id[m["item"]]
+    d = m["date"] or i["date"]
+    late = " late" if x(d) > 85 else ""
+    return (f'<li class="{m["place"]}{late}" style="--x:{x(d)}%"><a href="#{anchor(i["item"])}" title="{h(i["title"])}">'
+            f'<i class="dot {MARK[i["kind"]]}" aria-hidden="true"></i><span class="lab"><time>{when(d).strftime("%b %Y")}</time> {h(m["label"])}</span></a></li>')
+
+
+lanes = ""
+for k in dict.fromkeys(m["issue"] for m in summary):
+    ms = sorted((m for m in summary if m["issue"] == k), key=lambda m: when(m["date"] or by_id[m["item"]]["date"]))
+    rel = ' <span class="how">related</span>' if all(by_id[m["item"]]["scope"] == "related" for m in ms) else ""
+    lanes += f'<div class="lane"><h3>{h(issues[k]["name"])}{rel}</h3><ol>{"".join(map(moment_li, ms))}</ol></div>'
+grid = "".join(f'<span style="--x:{x(s["start"])}%">{when(s["start"]).strftime("%b" if s["session"] in ("2026-11", "2026-12") else "%b %Y")}</span>' for s in sessions)
+glance = f"""<section id="glance"><h2>At a glance</h2>
+<p class="key"><span><i class="dot decided"></i> Decided by Synod</span><span><i class="dot shown"></i> Presentation or paper</span><span><i class="dot outside"></i> Outside Synod</span></p>
+<div class="chart"><div class="axis" aria-hidden="true">{grid}</div>{lanes}</div>
+<p class="when">Main steps only. Select one to see its details.</p></section>"""
+
 blocks, nav = [], []
 for s in sessions:
     mine = [i for i in items if i["session"] == s["session"] and not i["parent"]]
@@ -230,6 +271,43 @@ a {{ color:var(--accent); }}
 .when, .mover, .src, .how, .chips, nav, .bar, table, summary, .res, .note {{ font-family:system-ui, sans-serif; }}
 .when, .mover, .src, .how {{ color:var(--muted); font-size:.85rem; }}
 .how {{ font-weight:normal; }}
+.key, .lane h3, .lab, .axis {{ font-family:system-ui, sans-serif; }}
+.key {{ display:flex; flex-wrap:wrap; gap:4px 18px; font-size:.85rem; color:var(--muted); margin:6px 0 14px; }}
+.dot {{ display:inline-block; width:12px; height:12px; border-radius:50%; border:2px solid var(--accent); background:var(--bg); }}
+.dot.decided {{ background:var(--accent); }}
+.dot.outside {{ border-radius:1px; border-color:var(--muted); background:var(--muted); width:10px; height:10px; transform:rotate(45deg); }}
+.key .dot {{ margin-right:4px; vertical-align:-1px; }}
+.lane h3 {{ font-size:.9rem; margin:0; }}
+.lane ol {{ list-style:none; margin:0; padding:0; }}
+.lane a {{ color:var(--fg); text-decoration:none; }}
+.lane a:hover .lab, .lane a:focus-visible .lab {{ text-decoration:underline; }}
+.lab {{ font-size:.8rem; line-height:1.3; }}
+.lab time {{ color:var(--muted); }}
+@media (min-width:861px) {{
+  .chart {{ position:relative; padding-top:26px; }}
+  .axis span {{ position:absolute; top:0; bottom:0; left:var(--x); border-left:1px solid var(--line); }}
+  .axis span {{ font-size:.78rem; color:var(--muted); padding-left:4px; line-height:1.2; white-space:nowrap; }}
+  .lane {{ position:relative; height:106px; border-top:1px solid var(--line); padding-top:6px; }}
+  .lane h3 {{ position:relative; display:inline-block; background:var(--bg); padding-right:8px; }}
+  .lane ol::before {{ content:""; position:absolute; left:0; right:0; top:39px; border-top:2px solid var(--line); }}
+  .lane .dot {{ position:absolute; left:var(--x); top:34px; margin-left:-6px; }}
+  .lane .dot.outside {{ top:35px; margin-left:-5px; }}
+  .lab {{ position:absolute; left:calc(var(--x) - 6px); top:50px; width:138px; background:var(--bg); }}
+  .late .lab {{ left:auto; right:calc(100% - var(--x) - 6px); text-align:right; }}
+  .above .lab {{ top:auto; bottom:75px; width:auto; white-space:nowrap; }}
+  .lab time {{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }}
+}}
+@media (max-width:860px) {{
+  .axis {{ display:none; }}
+  .lane {{ margin:0 0 18px; }}
+  .lane ol {{ border-left:2px solid var(--line); margin:8px 0 0 6px; }}
+  .lane li {{ position:relative; padding:0 0 10px 18px; }}
+  .lane li:last-child {{ padding-bottom:0; }}
+  .lane li .dot {{ position:absolute; left:-7px; top:4px; }}
+  .lane li .dot.outside {{ left:-6px; }}
+  .lab {{ font-size:.92rem; }}
+  .lab time {{ display:inline-block; min-width:4.8em; }}
+}}
 nav {{ display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.9rem; margin:16px 0; }}
 .bar {{ display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; font-size:.9rem; padding:10px 0; border-block:1px solid var(--line); }}
 .bar[hidden] {{ display:none; }}
@@ -263,6 +341,7 @@ th, td {{ padding:4px 12px 4px 0; text-align:left; vertical-align:top; border-bo
 <h1>Safeguarding at General Synod<small>What Synod debated and decided, February 2025 to December 2026</small></h1>
 <p>In February 2025 Synod chose a more independent safeguarding structure, but not the fullest version put to it, and approved a new Code of Practice on allegations. It approved a redress scheme for survivors that July. In December 2026 a newly elected Synod met online to amend the allegations Code, and the House of Laity approved the change by one vote, 69 to 68.</p>
 <p>This page lists the business in order, with links to the Church of England’s own documents.</p>
+{glance}
 <nav aria-label="Sessions">{"".join(nav)}<a href="#votes">All counted votes</a><a href="#about">About this page</a></nav>
 <div class="bar" id="bar" hidden><label>Issue <select id="f"><option value="">All issues</option>{opts}</select></label>
 <label><input type="checkbox" id="rel" checked> Include related business</label><span id="c" role="status"></span></div>
