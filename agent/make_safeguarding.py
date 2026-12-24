@@ -212,12 +212,30 @@ def x(d):
     return round(100 * (when(d) - T0).days / (T1 - T0).days, 2)
 
 
+def tip(m, i):
+    """The box shown when someone points at, or tabs to, an entry."""
+    head = nice(i["date"]) if i["date"] else "Circulated with the papers, " + nice(m["date"])
+    if i["item_no"]:
+        head += f' · Item {i["item_no"]}'
+    out = [f'<p class="when">{h(head)}</p><p><b>{h(i["title"])}</b></p>']
+    if m["more"]:
+        out.append(f'<p>{h(m["more"])}</p>')
+    if i["summary"]:
+        out.append(f'<p>{h(i["summary"])}</p>')
+    if i["kind"] in ("motion", "deemed"):
+        out.append(outcome(i))
+    if i["item"] in votes:
+        out.append(vote_table(i["item"]))
+    return "".join(out)
+
+
 def moment_li(m):
     i = by_id[m["item"]]
     d = m["date"] or i["date"]
     late = " late" if x(d) > 85 else ""
-    return (f'<li class="{m["place"]}{late}" style="--x:{x(d)}%"><a href="#{anchor(i["item"])}" title="{h(i["title"])}">'
-            f'<i class="dot {MARK[i["kind"]]}" aria-hidden="true"></i><span class="lab"><time>{when(d).strftime("%b %Y")}</time> {h(m["label"])}</span></a></li>')
+    return (f'<li class="{m["place"]}{late}" style="--x:{x(d)}%"><a href="#{anchor(i["item"])}" aria-describedby="t-{anchor(i["item"])}">'
+            f'<i class="dot {MARK[i["kind"]]}" aria-hidden="true"></i><span class="lab"><time>{when(d).strftime("%b %Y")}</time> {h(m["label"])}</span></a>'
+            f'<div class="tip" id="t-{anchor(i["item"])}" hidden>{tip(m, i)}</div></li>')
 
 
 lanes = ""
@@ -229,7 +247,7 @@ grid = "".join(f'<span style="--x:{x(s["start"])}%">{when(s["start"]).strftime("
 glance = f"""<section id="glance"><h2>At a glance</h2>
 <p class="key"><span><i class="dot decided"></i> Decided by Synod</span><span><i class="dot shown"></i> Presentation or paper</span><span><i class="dot outside"></i> Outside Synod</span></p>
 <div class="chart"><div class="axis" aria-hidden="true">{grid}</div>{lanes}</div>
-<p class="when">Main steps only. Select one to see its details.</p></section>"""
+<p class="when">Main steps only. <span class="mouse">Point at one for a summary. </span>Select one for full details and sources.</p></section>"""
 
 blocks, nav = [], []
 for s in sessions:
@@ -308,6 +326,11 @@ a {{ color:var(--accent); }}
   .lab {{ font-size:.92rem; }}
   .lab time {{ display:inline-block; min-width:4.8em; }}
 }}
+#tip {{ position:absolute; z-index:5; width:360px; max-width:calc(100vw - 24px); background:var(--row); border:1px solid var(--accent); border-radius:10px; padding:12px 14px; box-shadow:0 6px 24px rgba(0,0,0,.22); font-size:.92rem; line-height:1.45; }}
+@media (hover:none) {{ .mouse {{ display:none; }} }}
+#tip[hidden] {{ display:none; }}
+#tip > :last-child {{ margin-bottom:0; }}
+.lane a:focus-visible .lab {{ outline:2px solid var(--accent); outline-offset:2px; }}
 nav {{ display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.9rem; margin:16px 0; }}
 .bar {{ display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; font-size:.9rem; padding:10px 0; border-block:1px solid var(--line); }}
 .bar[hidden] {{ display:none; }}
@@ -381,6 +404,30 @@ th, td {{ padding:4px 12px 4px 0; text-align:left; vertical-align:top; border-bo
     c.textContent = n + ' of ' + all.length + ' entries';
   }}
   f.onchange = rel.onchange = run; run();
+  // Summary box on the visual timeline. Touch screens skip it: a tap goes to the details.
+  var box = document.createElement('div'), timer, now;
+  box.id = 'tip'; box.hidden = true; document.body.appendChild(box);
+  function close() {{ clearTimeout(timer); box.hidden = true; now = null; }}
+  function later() {{ clearTimeout(timer); timer = setTimeout(close, 200); }}
+  function open(a) {{
+    clearTimeout(timer); if (now === a) return;
+    now = a; box.innerHTML = a.nextElementSibling.innerHTML; box.hidden = false;
+    var l = a.querySelector('.lab').getBoundingClientRect(), d = a.querySelector('.dot').getBoundingClientRect();
+    var top = Math.min(l.top, d.top), bottom = Math.max(l.bottom, d.bottom), w = box.offsetWidth, t = box.offsetHeight;
+    var y = bottom + 6 + t > innerHeight && top - 6 - t > 0 ? top - 6 - t : bottom + 6;
+    box.style.left = scrollX + Math.max(12, Math.min(l.left, document.documentElement.clientWidth - w - 12)) + 'px';
+    box.style.top = scrollY + y + 'px';
+  }}
+  document.querySelectorAll('.lane a').forEach(function (a) {{
+    a.addEventListener('pointerover', function (e) {{ if (e.pointerType !== 'touch') open(a); }});
+    a.addEventListener('pointerout', later);
+    a.addEventListener('focus', function () {{ if (a.matches(':focus-visible')) open(a); }});
+    a.addEventListener('blur', later);
+    a.addEventListener('click', close);
+  }});
+  box.addEventListener('pointerover', function () {{ clearTimeout(timer); }});
+  box.addEventListener('pointerout', later);
+  document.addEventListener('keydown', function (e) {{ if (e.key === 'Escape') close(); }});
   function show() {{ var t = location.hash && document.getElementById(location.hash.slice(1)); if (!t) return; if (t.closest('[hidden]')) {{ f.value = ''; rel.checked = true; run(); }} var d = t.closest('details'); if (d) d.open = true; t.scrollIntoView(); }}
   window.addEventListener('hashchange', show); show();
 }})();
