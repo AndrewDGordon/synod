@@ -1,0 +1,457 @@
+session,number,title,answered_by,pdf_page,source,issue,issue_status
+2023-02,66,Committee on same-sex relationships and LEPs: Terms of Reference,Archbishops’ Council,29,f23-questions1,process,approved
+2023-02,102,Canon B 5.3: Bounds of ‘essential matter’,House of Bishops,43,f23-questions1,doctrine,approved
+2023-02,143,Age of Consent,House of Bishops,3,f23-questions,process,approved
+2023-02,144,LLF Response & Recommendations and Canon B 30,House of Bishops,3,f23-questions,doctrine,approved
+2023-02,145,Canon A 5: Compatibility with support for Pride,House of Bishops,4,f23-questions,doctrine,approved
+2023-02,146,2005 Pastoral Statement on Civil Partnerships,House of Bishops,5,f23-questions,clergy,approved
+2023-02,147,Historic teaching on holy matrimony,House of Bishops,5,f23-questions,doctrine,approved
+2023-02,148,Services for same-sex couples: status,House of Bishops,5,f23-questions,prayers,approved
+2023-02,149,House of Bishops’ position on same-sex relationships,House of Bishops,6,f23-questions,doctrine,approved
+2023-02,150,Church’s teaching on sex outside marriage,House of Bishops,6,f23-questions,doctrine,approved
+2023-02,151,Prayers for same sex relationships: testing against Scripture,House of Bishops,6,f23-questions,doctrine,approved
+2023-02,152,Common Worship Marriage service: doctrinal status,House of Bishops,7,f23-questions,doctrine,approved
+2023-02,153,Distinction between Holy Matrimony and Civil Marriage,House of Bishops,7,f23-questions,doctrine,approved
+2023-02,154,Prayer in Love and Faith: Compatibility with GS Misc 1027,House of Bishops,8,f23-questions,prayers,approved
+2023-02,155,Doctrine of Marriage: mechanism by which changed,House of Bishops,8,f23-questions,doctrine,approved
+2023-02,156,Doctrine of Marriage in Canon B 30,House of Bishops,8,f23-questions,doctrine,approved
+2023-02,157,Anglican Communion clergy: licence,House of Bishops,9,f23-questions,clergy,approved
+2023-02,158,Pastoral Guidance and Lay ministers,House of Bishops,9,f23-questions,clergy,approved
+2023-02,159,Pastoral Guidance: Same-sex marriage for clergy,House of Bishops,9,f23-questions,clergy,approved
+2023-02,160,Pastoral Guidance: Policy observed by all dioceses,House of Bishops,9,f23-questions,clergy,approved
+2023-02,161,LLF Prayers and Guidance: drafting timetable,House of Bishops,9,f23-questions,prayers,approved
+2023-02,162,Pastoral Guidance: Assent by potential ordinands,House of Bishops,10,f23-questions,clergy,approved
+2023-02,163,Prayers for Love and Faith: co-habiting couples,House of Bishops,10,f23-questions,prayers,approved
+2023-02,164,Prayers for Love and Faith: use with cohabiting couples,House of Bishops,10,f23-questions,prayers,approved
+2023-02,165,Pastoral Guidance: status,House of Bishops,11,f23-questions,clergy,approved
+2023-02,166,Issues in Human Sexuality: removal from use,House of Bishops,11,f23-questions,clergy,approved
+2023-02,167,Pastoral Guidance: application to vocations,House of Bishops,11,f23-questions,clergy,approved
+2023-02,168,Priests denied licence due to same-sex marriage,House of Bishops,11,f23-questions,clergy,approved
+2023-02,169,Pastoral Consultative Group: membership,House of Bishops,11,f23-questions,process,approved
+2023-02,170,Pastoral Consultative Group: appointment,House of Bishops,11,f23-questions,process,approved
+2023-02,171,Discipline for bishops breaking Canon B 30,House of Bishops,12,f23-questions,doctrine,approved
+2023-02,172,LLF: Implications for Anglican Communion,House of Bishops,12,f23-questions,process,approved
+2023-02,173,House of Bishops discussions and future of the Anglican Communion,House of Bishops,13,f23-questions,process,approved
+2023-02,174,Prayers for Love and Faith: drafting,House of Bishops,13,f23-questions,prayers,approved
+2023-02,175,Drafting Prayers for Love and Faith: wider church input,House of Bishops,13,f23-questions,prayers,approved
+2023-02,176,Prayers for Love and Faith: Sources,House of Bishops,14,f23-questions,prayers,approved
+2023-02,177,LLF discussions: positive role models in Anglican Communion,House of Bishops,14,f23-questions,process,approved
+2023-02,178,Risk assessment of effects,House of Bishops,14,f23-questions,process,approved
+2023-02,179,Churches welcoming to LGBTQIA+ people,House of Bishops,15,f23-questions,welcome,approved
+2023-02,180,Services for same-sex couples: impact,House of Bishops,15,f23-questions,prayers,approved
+2023-02,181,LLF: Impact on clergy well-being,House of Bishops,15,f23-questions,clergy,approved
+2023-02,182,House of Bishops’ Apology: language and rhetoric,House of Bishops,16,f23-questions,welcome,approved
+2023-02,183,LLF: Timetable for bishops’ response,House of Bishops,16,f23-questions,process,approved
+2023-02,184,Timetable,House of Bishops,16,f23-questions,process,approved
+2023-02,185,LLF response: investigation into early release,House of Bishops,17,f23-questions,process,approved
+2023-02,186,Appropriate channels for release of statements,House of Bishops,17,f23-questions,process,approved
+2023-02,187,LLF Consultation: Covenanted friendships,House of Bishops,17,f23-questions,prayers,approved
+2023-02,188,Publication of Legal Advice,House of Bishops,17,f23-questions,doctrine,approved
+2023-02,189,LLF: Legal Opinion,House of Bishops,17,f23-questions,doctrine,approved
+2023-02,190,Publication of Legal Advice,House of Bishops,17,f23-questions,doctrine,approved
+2023-02,191,House of Bishops’ Statement: theological reasoning,House of Bishops,18,f23-questions,doctrine,approved
+2023-02,192,Sexuality and identity: impact on teen girls,House of Bishops,18,f23-questions,welcome,approved
+2023-02,193,Help for those with unwanted sexual attractions,House of Bishops,18,f23-questions,welcome,approved
+2023-02,194,Living in Love and Faith: five-year evaluation period,House of Bishops,19,f23-questions,process,approved
+2023-02,195,Prayers of Love and Faith: decision to trial for 5 years,House of Bishops,19,f23-questions,prayers,approved
+2023-02,196,LLF and change of doctrine,House of Bishops,19,f23-questions,doctrine,approved
+2023-02,197,Consultation of Synod members by diocesan bishops,House of Bishops,19,f23-questions,process,approved
+2023-02,198,Ecumenical reflection on marriage,House of Bishops,20,f23-questions,doctrine,approved
+2023-02,199,Total cost of LLF process,House of Bishops,20,f23-questions,process,approved
+2023-02,200,Financial cost of LLF,House of Bishops,20,f23-questions,process,approved
+2023-02,201,LLF: cost,House of Bishops,20,f23-questions,process,approved
+2023-02,202,Prayers for Love and Faith: effect on Archbishops’ Council goals,House of Bishops,21,f23-questions,prayers,approved
+2023-02,203,Prayers for same sex relationships: impact on risk registers,House of Bishops,21,f23-questions,prayers,approved
+2023-02,204,Process for returning donations,House of Bishops,21,f23-questions,process,approved
+2023-02,205,LLF debate and groupwork: bishops’ contributions,House of Bishops,21,f23-questions,process,approved
+2023-02,206,Definition of terms used in LLF response,House of Bishops,22,f23-questions,process,approved
+2023-07,57,Pastoral Guidance - inclusion of definition of ‘adultery’,House of Bishops,28,j23-questions,clergy,approved
+2023-07,59,Prayers of Love & Faith and Pastoral Guidance,House of Bishops,28,j23-questions,prayers,approved
+2023-07,60,Pastoral Guidance: clergy entering same sex marriage,House of Bishops,28,j23-questions,clergy,approved
+2023-07,61,Issues in Human Sexuality: immediate repeal,House of Bishops,29,j23-questions,clergy,approved
+2023-07,62,Issues in Human Sexuality: expectation to adhere to once withdrawn,House of Bishops,29,j23-questions,clergy,approved
+2023-07,65,Doctrine of Marriage as agreed by all bishops,House of Bishops,30,j23-questions,doctrine,approved
+2023-07,66,Doctrine on marriage and the place of sexual intimacy,House of Bishops,30,j23-questions,doctrine,approved
+2023-07,67,Bishops’ differing views on matters of sexuality and marriage,House of Bishops,31,j23-questions,provision,approved
+2023-07,68,Pastoral Guidance: change to doctrine of marriage or ordination,House of Bishops,31,j23-questions,clergy,approved
+2023-07,69,LLF Implementation: Discussion re clergy same sex marriage,House of Bishops,31,j23-questions,clergy,approved
+2023-07,70,Definition and understanding of ‘holy’ in Holy Matrimony,House of Bishops,31,j23-questions,doctrine,approved
+2023-07,71,Teaching of the Church of England on sexual activity,House of Bishops,32,j23-questions,doctrine,approved
+2023-07,72,Definition of sex between two women,House of Bishops,32,j23-questions,doctrine,approved
+2023-07,73,Traditional teaching on marriage: interim oversight re ordinations,House of Bishops,32,j23-questions,clergy,approved
+2023-07,74,Differing views on marriage: changes to ordination vows,House of Bishops,33,j23-questions,clergy,approved
+2023-07,75,Training for Reader minister: eligibility if in same sex marriage,House of Bishops,33,j23-questions,clergy,approved
+2023-07,76,Prayers of Love & Faith: proper context for sexual intimacy,House of Bishops,33,j23-questions,doctrine,approved
+2023-07,77,Issues in Human Sexuality: date for removal from vocations process,House of Bishops,33,j23-questions,clergy,approved
+2023-07,78,Clergy appointment panels: guidance on questions about LLF,House of Bishops,34,j23-questions,process,approved
+2023-07,79,Prayers for covenanted friendship: consequences of breaking,House of Bishops,34,j23-questions,prayers,approved
+2023-07,80,Prayers of Love & Faith: Resolutions by incumbents and PCCs,House of Bishops,34,j23-questions,provision,approved
+2023-07,81,Prayers of Love & Faith: timely publication,House of Bishops,35,j23-questions,prayers,approved
+2023-07,82,Prayers of Love & Faith: timetable for approval,House of Bishops,35,j23-questions,prayers,approved
+2023-07,83,Prayers of Love & Faith and Pastoral Guidance: timetable,House of Bishops,35,j23-questions,prayers,approved
+2023-07,84,Prayers of Love & Faith: sources,House of Bishops,36,j23-questions,prayers,approved
+2023-07,85,Prayers of Love & Faith: Readings,House of Bishops,36,j23-questions,prayers,approved
+2023-07,86,Prayers of Love & Faith: ensuring not used for polyamorous relationships,House of Bishops,36,j23-questions,prayers,approved
+2023-07,87,Prayers of Love & Faith: dioceses adding to risk register,House of Bishops,37,j23-questions,prayers,approved
+2023-07,88,"Prayers of Love & Faith: Scripture, Tradition and Reason",House of Bishops,37,j23-questions,doctrine,approved
+2023-07,89,Prayers of Love & Faith: protection for clergy disagreeing with bishops,House of Bishops,37,j23-questions,clergy,approved
+2023-07,90,Prayers of Love & Faith: Risk Assessment,House of Bishops,38,j23-questions,prayers,approved
+2023-07,91,Same Sex Marriage/Blessings: Risk Assessment,House of Bishops,38,j23-questions,process,approved
+2023-07,92,Prayers of Love & Faith: Legal advice re protecting clergy conscience,House of Bishops,38,j23-questions,clergy,approved
+2023-07,93,Prayers of Love & Faith: legal opinion re approval under Canon B2,House of Bishops,38,j23-questions,standalone,approved
+2023-07,94,Membership of LLF working groups,House of Bishops,39,j23-questions,process,approved
+2023-07,95,LLF Implementation Groups: Selection of members,House of Bishops,39,j23-questions,process,approved
+2023-07,96,Decision to terminate Living in Love and Faith working groups,House of Bishops,39,j23-questions,process,approved
+2023-07,97,Support for those involved in LLF process,House of Bishops,40,j23-questions,process,approved
+2023-07,98,Prayers of Love & Faith: consideration to halting progress,House of Bishops,40,j23-questions,prayers,approved
+2023-07,100,LLF: theological reflection in light of IICSA recommendations,House of Bishops,40,j23-questions,process,approved
+2023-07,101,Ecumenical reflection on marriage and sexuality,House of Bishops,41,j23-questions,doctrine,approved
+2023-07,104,LLF: Consultation with Anglican Communion secretaries,House of Bishops,42,j23-questions,process,approved
+2023-07,139,Doctrine of marriage: resources for chaplains in education,House of Bishops,55,j23-questions,doctrine,approved
+2023-07,140,Supporting doctrine of marriage: Lobbying of Parliament,House of Bishops,55,j23-questions,doctrine,approved
+2023-07,163,Guidance for DDOs supporting LGBTQ+ candidates,Ministry Council,64,j23-questions,clergy,approved
+2023-11,1,Prayers of blessing: evidence of support,House of Bishops,8,n23-questions,prayers,approved
+2023-11,2,Prayers of blessing: benefits of waiting until 2025 for authorization,House of Bishops,8,n23-questions,prayers,approved
+2023-11,3,GS 2328: Covenanted Friendships,House of Bishops,8,n23-questions,prayers,approved
+2023-11,4,Prayers of Love & Faith: research into public perception,House of Bishops,8,n23-questions,prayers,approved
+2023-11,5,Canon B 30: priest’s discretion to use liturgical material,House of Bishops,9,n23-questions,doctrine,approved
+2023-11,6,Prayers of Love & Faith: plans to measure success,House of Bishops,9,n23-questions,prayers,approved
+2023-11,7,Book of Common Prayer: provision for blessing same-sex couples,House of Bishops,10,n23-questions,prayers,approved
+2023-11,8,Prayers of Love & Faith: rubrics safeguarding doctrine,House of Bishops,10,n23-questions,doctrine,approved
+2023-11,9,Covenanted Friendships,House of Bishops,10,n23-questions,prayers,approved
+2023-11,10,Prayers of Love & Faith: “time of uncertainty”,House of Bishops,10,n23-questions,prayers,approved
+2023-11,11,Prayers of Love & Faith: legal status without guidance,House of Bishops,11,n23-questions,prayers,approved
+2023-11,12,Prayers of Love & Faith: guidance on structure or focus of services,House of Bishops,11,n23-questions,prayers,approved
+2023-11,13,Prayers of Love & Faith: steps required for commendation,House of Bishops,12,n23-questions,prayers,approved
+2023-11,14,Prayers of Love & Faith: changes since February 2023,House of Bishops,12,n23-questions,prayers,approved
+2023-11,15,Prayers of Love & Faith: change in theological rationale,House of Bishops,12,n23-questions,doctrine,approved
+2023-11,16,Prayers of Love & Faith: sources and necessary rubrics,House of Bishops,12,n23-questions,prayers,approved
+2023-11,17,Prayers of Love & Faith: blessings of individuals or relationships,House of Bishops,13,n23-questions,prayers,approved
+2023-11,18,Prayers of Love & Faith: risk to Christians in other countries,House of Bishops,13,n23-questions,prayers,approved
+2023-11,19,LLF: protection for lay ministers disagreeing with incumbent,House of Bishops,14,n23-questions,clergy,approved
+2023-11,20,LLF: draft Pastoral Guidance,House of Bishops,14,n23-questions,clergy,approved
+2023-11,21,Authority to issue Pastoral Guidance,House of Bishops,14,n23-questions,clergy,approved
+2023-11,22,Prayers of Love & Faith: view of patron,House of Bishops,14,n23-questions,prayers,approved
+2023-11,23,Prayers of Love & Faith: use in multi-church benefices,House of Bishops,15,n23-questions,prayers,approved
+2023-11,24,Prayers of Love & Faith: communicating risk of legal action,House of Bishops,15,n23-questions,doctrine,approved
+2023-11,25,Prayers of Love & Faith: opt-in or opt-out system,House of Bishops,15,n23-questions,provision,approved
+2023-11,26,Prayers of Love & Faith: parish passing resolutions,House of Bishops,16,n23-questions,provision,approved
+2023-11,27,Prayers of Love & Faith: PCC decision,House of Bishops,16,n23-questions,prayers,approved
+2023-11,28,Consequences of pastoral breakdown,House of Bishops,17,n23-questions,process,approved
+2023-11,29,Conflict between PCC/incumbent and bishop re Prayers of Love & Faith,House of Bishops,17,n23-questions,prayers,approved
+2023-11,30,Transparency re practice in individual churches,House of Bishops,17,n23-questions,process,approved
+2023-11,31,Possibility of clergy in same-sex marriage,House of Bishops,18,n23-questions,clergy,approved
+2023-11,32,Same-sex couples unable to marry in home church: pastoral support,House of Bishops,18,n23-questions,welcome,approved
+2023-11,33,Draft Pastoral Guidance: date of latest version and access,House of Bishops,18,n23-questions,clergy,approved
+2023-11,34,Impact and risk of increasing disagreement,House of Bishops,19,n23-questions,provision,approved
+2023-11,35,GS 2328: blessing same sex relationships,House of Bishops,19,n23-questions,prayers,approved
+2023-11,36,Consideration of formal split due to differing views on marriage,House of Bishops,19,n23-questions,provision,approved
+2023-11,37,Pastoral provision: learnings from Five Guiding Principles,House of Bishops,20,n23-questions,provision,approved
+2023-11,38,Requirement for pastoral reassurance for those of differing views,House of Bishops,20,n23-questions,provision,approved
+2023-11,39,LLF materials: degrees of disagreement,House of Bishops,20,n23-questions,provision,approved
+2023-11,40,Resolutions and voting figures,House of Bishops,21,n23-questions,process,approved
+2023-11,41,House of Bishops’ meeting 9 October: voting figures,House of Bishops,21,n23-questions,process,approved
+2023-11,42,GS 2328: sign-off by House of Bishops,House of Bishops,21,n23-questions,process,approved
+2023-11,43,GS 2328: sign-off by House of Bishops,House of Bishops,21,n23-questions,process,approved
+2023-11,44,Circulation of LLF papers to Bishops,House of Bishops,21,n23-questions,process,approved
+2023-11,45,House of Bishops’ meeting 9 October: agreement of papers for Synod,House of Bishops,21,n23-questions,process,approved
+2023-11,46,Impact of GS 2328 on apology to LGBT people,House of Bishops,22,n23-questions,welcome,approved
+2023-11,47,LLF papers: reflection of House & College of Bishops’ position,House of Bishops,22,n23-questions,process,approved
+2023-11,48,Clergy entering same-sex marriages: votes in House & College of Bishops,House of Bishops,22,n23-questions,clergy,approved
+2023-11,49,Letter to House & College of Bishops from evangelical groups,House of Bishops,22,n23-questions,process,approved
+2023-11,50,Pastoral support for ordinands deferring due to LLF process,House of Bishops,23,n23-questions,clergy,approved
+2023-11,51,Prayers of Love & Faith: consideration leading to opt-in system,House of Bishops,23,n23-questions,provision,approved
+2023-11,52,Issues in Human Sexuality: status and plans for withdrawal,House of Bishops,23,n23-questions,clergy,approved
+2023-11,53,Standalone services: legal advice,House of Bishops,24,n23-questions,standalone,approved
+2023-11,54,Nolan Principles: legal advice relating to Prayers of Love & Faith,House of Bishops,24,n23-questions,doctrine,approved
+2023-11,55,LLF: legal advice provided in Autumn 2023,House of Bishops,24,n23-questions,doctrine,approved
+2023-11,56,Distinction between same sex marriage and holy matrimony,House of Bishops,24,n23-questions,doctrine,approved
+2023-11,57,Prayers of Love & Faith: choice of Canon B2 for standalone services,House of Bishops,25,n23-questions,standalone,approved
+2023-11,58,Prayers of Love & Faith: absence of legal protection as barrier to use,House of Bishops,25,n23-questions,provision,approved
+2023-11,59,Publication of liturgical material contrary to doctrine,House of Bishops,25,n23-questions,doctrine,approved
+2023-11,60,Prayers of Love & Faith: threat of legal action,House of Bishops,25,n23-questions,doctrine,approved
+2023-11,61,Legal Advice on Matrimony and Civil Marriage,House of Bishops,26,n23-questions,doctrine,approved
+2023-11,62,Prayers of Love & Faith: publication of legal advice,House of Bishops,26,n23-questions,doctrine,approved
+2023-11,63,Prayers of Love & Faith: Pastoral Guidance and pastoral provision,House of Bishops,26,n23-questions,provision,approved
+2023-11,64,Canon B 30: statements contradicting teaching on marriage,House of Bishops,26,n23-questions,doctrine,approved
+2023-11,65,Letter from Ben Bradshaw MP,House of Bishops,27,n23-questions,process,approved
+2023-11,66,With God’s Approval: engagement and response,House of Bishops,27,n23-questions,process,approved
+2023-11,67,Liturgical revision process: inclusion of Prayers of Love & Faith resources,House of Bishops,28,n23-questions,prayers,approved
+2023-11,68,Civil Marriage and Holy Matrimony: legal advice,House of Bishops,28,n23-questions,doctrine,approved
+2023-11,69,Nature of change if not to doctrine,House of Bishops,28,n23-questions,doctrine,approved
+2023-11,70,GS 2328: release of pastoral guidance and advice received,House of Bishops,28,n23-questions,process,approved
+2023-11,71,Pastoral Principles: consideration of effectiveness re LLF,House of Bishops,29,n23-questions,process,approved
+2023-11,72,Prayers of Love & Faith: assumptions re nature of relationship,House of Bishops,29,n23-questions,prayers,approved
+2023-11,73,Standalone services: use of Canon B 2,House of Bishops,29,n23-questions,standalone,approved
+2023-11,74,Prayers of Love & Faith: new insight into doctrine,House of Bishops,30,n23-questions,doctrine,approved
+2023-11,75,Commitment to Lambeth Conference resolutions,House of Bishops,30,n23-questions,doctrine,approved
+2023-11,76,GS Misc 1353: accuracy of paragraph 7,House of Bishops,30,n23-questions,process,approved
+2023-11,77,GS 2328: accuracy of paragraph 15,House of Bishops,31,n23-questions,process,approved
+2023-11,78,Apology to victims of Church homophobia,House of Bishops,31,n23-questions,welcome,approved
+2023-11,79,Issues in Human Sexuality: theological rationale for continued use,House of Bishops,31,n23-questions,clergy,approved
+2023-11,80,Living in Love & Faith: evidence of church growth,House of Bishops,31,n23-questions,process,approved
+2023-11,81,LLF: relationship between Church and Parliament,House of Bishops,32,n23-questions,process,approved
+2023-11,82,Covenant for Clergy Care and Wellbeing: increase in stress due to LLF,House of Bishops,32,n23-questions,clergy,approved
+2023-11,83,Prayers of Love & Faith: separation of resources into sections,House of Bishops,32,n23-questions,prayers,approved
+2023-11,84,Prayers of Love & Faith: feedback from those most likely to use,House of Bishops,33,n23-questions,prayers,approved
+2023-11,85,Blessing same-sex couples: uncertainty,House of Bishops,33,n23-questions,prayers,approved
+2023-11,86,Anglican priests in same sex marriages,House of Bishops,33,n23-questions,clergy,approved
+2023-11,87,Sexual intimacy outside of marriage,House of Bishops,34,n23-questions,doctrine,approved
+2023-11,88,Recognition of civil marriages,House of Bishops,34,n23-questions,doctrine,approved
+2023-11,89,"CofE doctrine: bishops’, priests’ & deacons’ discretion to marry",House of Bishops,34,n23-questions,doctrine,approved
+2023-11,90,Prayers of Love & Faith: ‘vision of holiness’,House of Bishops,34,n23-questions,prayers,approved
+2023-11,91,Opposite sex sexually-active couples marrying in church,House of Bishops,35,n23-questions,doctrine,approved
+2023-11,92,Marriage where one person has transitioned: status,House of Bishops,35,n23-questions,doctrine,approved
+2023-11,93,Prayers of Love & Faith: use with sexually active couples,House of Bishops,35,n23-questions,doctrine,approved
+2023-11,129,Advice given to House of Bishops re LLF,Faith and Order Commission,52,n23-questions,process,approved
+2023-11,206,Risk assessment of impact of Prayers of Love & Faith on giving,Archbishops’ Council Finance Committee,80,n23-questions,prayers,approved
+2023-11,226,Synod motion: status if legal advice changed or withdrawn,Standing Orders Committee,87,n23-questions,doctrine,approved
+2024-02,16,Prayers of Love and Faith: use since December 2023,House of Bishops,13,f24-questions,prayers,approved
+2024-02,17,Prayers of Love & Faith: differing views within Team ministry,House of Bishops,13,f24-questions,provision,approved
+2024-02,18,Prayers of Love and Faith: quantitative data and feedback,House of Bishops,14,f24-questions,prayers,approved
+2024-02,19,PLF: use of informal liturgies,House of Bishops,14,f24-questions,prayers,approved
+2024-02,20,"LLF: experimental use, process and assessment",House of Bishops,14,f24-questions,standalone,approved
+2024-02,21,LLF guidance: balance and tone of language used in Pastoral Guidance,House of Bishops,14,f24-questions,clergy,approved
+2024-02,22,Issues in Human Sexuality: assent by 2024 ordinands,House of Bishops,15,f24-questions,clergy,approved
+2024-02,23,Drafting of new Pastoral Guidance,House of Bishops,15,f24-questions,clergy,approved
+2024-02,24,Draft Pastoral Guidance: length,House of Bishops,15,f24-questions,clergy,approved
+2024-02,25,Guidance for clergy in Europe re same-sex marriage,House of Bishops,15,f24-questions,clergy,approved
+2024-02,26,Continuing work on LLF: need for differentiation or settlement,House of Bishops,16,f24-questions,provision,approved
+2024-02,27,Prayers of Love & Faith: need for differentiation or settlement,House of Bishops,16,f24-questions,provision,approved
+2024-02,28,LLF: provision for ordinands who cannot accept oversight of their bishop,House of Bishops,16,f24-questions,clergy,approved
+2024-02,29,Canon B 30: impact on shaping of guidelines for clergy conduct,House of Bishops,16,f24-questions,clergy,approved
+2024-02,30,Same-sex marriage as an honourable estate,House of Bishops,16,f24-questions,doctrine,approved
+2024-02,31,Correct statement of doctrine on sexual intimacy,House of Bishops,17,f24-questions,doctrine,approved
+2024-02,32,PLF Guidance: sexual intimacy,House of Bishops,17,f24-questions,clergy,approved
+2024-02,33,Doctrine of the Church of England: consideration of ancient Fathers,House of Bishops,17,f24-questions,doctrine,approved
+2024-02,34,Same-sex marriage: conclusions re clergy and lay ministers,House of Bishops,17,f24-questions,clergy,approved
+2024-02,35,LLF: Pastoral Guidance on sexual relationships,House of Bishops,18,f24-questions,clergy,approved
+2024-02,36,Change in doctrine for clergy to enter same-sex marriage,House of Bishops,18,f24-questions,clergy,approved
+2024-02,37,[A member’s research: consideration],House of Bishops,18,f24-questions,process,approved
+2024-02,38,Public statements on faith as inherited,House of Bishops,19,f24-questions,doctrine,approved
+2024-02,39,Churches not using same-sex blessings: concern over protests,House of Bishops,19,f24-questions,prayers,approved
+2024-02,40,Understanding of ‘homophobia’,House of Bishops,19,f24-questions,welcome,approved
+2024-02,41,GS 2346: definition of homophobia,House of Bishops,19,f24-questions,welcome,approved
+2024-02,42,CPAS statement,House of Bishops,20,f24-questions,process,approved
+2024-02,43,Resignation of LLF Bishop: implications for process,House of Bishops,20,f24-questions,process,approved
+2024-02,44,Prayers of Love and Faith: lay participation in ongoing work,House of Bishops,20,f24-questions,prayers,approved
+2024-02,45,Publication of legal and theological advice re Prayers of Love & Faith,House of Bishops,20,f24-questions,doctrine,approved
+2024-02,46,Publication of legal advice re Prayers of Love & Faith,House of Bishops,21,f24-questions,doctrine,approved
+2024-02,47,Legal Advice provided to bishops not available to members of Synod,House of Bishops,21,f24-questions,doctrine,approved
+2024-02,48,Interim Theological Adviser: press release,House of Bishops,21,f24-questions,doctrine,approved
+2024-02,49,Pastoral Principles: use in communication with other Houses of Synod,House of Bishops,22,f24-questions,process,approved
+2024-02,50,Support for LLF ‘ten commitments’ by the House of Bishops,House of Bishops,22,f24-questions,process,approved
+2024-02,51,Legal advice on clergy and lay ministers in same-sex marriage,House of Bishops,22,f24-questions,clergy,approved
+2024-02,52,LLF: documents prepared by the Legal Office,House of Bishops,22,f24-questions,doctrine,approved
+2024-02,53,LLF: provision of legal advice for discernment process,House of Bishops,23,f24-questions,doctrine,approved
+2024-02,54,LLF: sharing of Legal Office assessments,House of Bishops,23,f24-questions,doctrine,approved
+2024-02,55,Clergy in same-sex marriage: structure of formal provision,House of Bishops,23,f24-questions,clergy,approved
+2024-02,56,LLF: transparency re decisions and legal/theological advice,House of Bishops,25,f24-questions,doctrine,approved
+2024-02,57,Standalone services: contradiction between commitment 6 and GS 2346,House of Bishops,26,f24-questions,standalone,approved
+2024-02,58,Authority to act outside Canon law,House of Bishops,26,f24-questions,doctrine,approved
+2024-02,59,Authority to act outside doctrine,House of Bishops,26,f24-questions,doctrine,approved
+2024-02,60,LLF: contradictory statements on same-sex marriage for clergy and lay ministers,House of Bishops,26,f24-questions,clergy,approved
+2024-02,61,Vote on clergy & same-sex marriage: legal & theological advice,House of Bishops,27,f24-questions,clergy,approved
+2024-02,62,Vote on holy matrimony & same-sex marriage: legal or theological advice received,House of Bishops,27,f24-questions,doctrine,approved
+2024-02,63,9th October meeting: legal or theological advice received,House of Bishops,27,f24-questions,doctrine,approved
+2024-02,64,PLF: assessment of routes for standalone services,House of Bishops,27,f24-questions,standalone,approved
+2024-02,65,PLF: assessment of risk of challenge using Canon B 5A,House of Bishops,28,f24-questions,standalone,approved
+2024-02,66,Handling of legal advice re LLF: independent review,House of Bishops,28,f24-questions,doctrine,approved
+2024-02,67,Decision-making re LLF: independent review,House of Bishops,28,f24-questions,process,approved
+2024-02,68,Canon C 26.2: legal and theological advice,House of Bishops,28,f24-questions,doctrine,approved
+2024-02,69,House of Bishops reporting: process,House of Bishops,29,f24-questions,process,approved
+2024-02,70,Legal advice on LLF debates,House of Bishops,29,f24-questions,doctrine,approved
+2024-02,71,LLF: job description for ‘independent reviewer’,House of Bishops,29,f24-questions,process,approved
+2024-02,72,Votes on Holy Matrimony and same-sex marriage: press announcement,House of Bishops,29,f24-questions,doctrine,approved
+2024-02,73,9th October meeting: advice from Legal Office,House of Bishops,30,f24-questions,doctrine,approved
+2024-02,74,Legal advice to House: comparison with GS 2055 Annex 1,House of Bishops,30,f24-questions,doctrine,approved
+2024-02,75,Clergy and lay ministers in sexual relationships,House of Bishops,30,f24-questions,clergy,approved
+2024-02,76,LLF implementation strategy: vote,House of Bishops,30,f24-questions,process,approved
+2024-02,81,Doctrine of Marriage: guidance to CNCs,Crown Nominations Commission,33,f24-questions,doctrine,approved
+2024-02,86,Doctrine of Marriage: consideration of biblical passages,Faith and Order Commission,35,f24-questions,doctrine,approved
+2024-02,151,Delay to LLF pastoral guidance: impact on numbers of ordinands,Archbishops’ Council,59,f24-questions,clergy,approved
+2024-02,157,Safeguarding implications of LLF,House of Bishops,61,f24-questions,process,approved
+2024-02,184,Protection for parish’s theological conviction re Prayers of Love & Faith,House of Bishops,71,f24-questions,provision,approved
+2024-02,196,Canon B 30: upholding the practice and pattern of marriage,House of Bishops,75,f24-questions,doctrine,approved
+2024-07,39,Living in Love & Faith working groups - age balance of lay members,House of Bishops,21,j24-questions,process,approved
+2024-07,40,Involvement of LGBTQIA+ people in Living in Love & Faith process: monitoring,House of Bishops,22,j24-questions,welcome,approved
+2024-07,41,Living in Love & Faith groups: lack of access to meeting paper,House of Bishops,22,j24-questions,process,approved
+2024-07,42,Consistency with Holy Scripture (of Living in Love & Faith),House of Bishops,22,j24-questions,doctrine,approved
+2024-07,43,Doctrine of Marriage: one or two,House of Bishops,23,j24-questions,doctrine,approved
+2024-07,44,Prayers of Love & Faith: departure from doctrine,House of Bishops,23,j24-questions,doctrine,approved
+2024-07,45,Prayers of Love & Faith: risk of legal challenge,House of Bishops,23,j24-questions,doctrine,approved
+2024-07,46,Prayers of Love & Faith: assurances to parish clergy of legal status,House of Bishops,23,j24-questions,clergy,approved
+2024-07,47,Publication of legal advice,House of Bishops,24,j24-questions,doctrine,approved
+2024-07,48,Prayers of Love & Faith: Publication of legal advice,House of Bishops,24,j24-questions,doctrine,approved
+2024-07,49,GS 2328: statement on ‘direction of travel’,House of Bishops,24,j24-questions,process,approved
+2024-07,50,Doctrine of Marriage: no change,House of Bishops,25,j24-questions,doctrine,approved
+2024-07,51,Experimental use of liturgy other than under Canon B 5A,House of Bishops,25,j24-questions,standalone,approved
+2024-07,52,Prayers of Love & Faith: change to doctrine of marriage,House of Bishops,25,j24-questions,doctrine,approved
+2024-07,53,GS 2358: outline of Pastoral Provision,House of Bishops,26,j24-questions,provision,approved
+2024-07,54,Restrictions under Canon B 5,House of Bishops,26,j24-questions,doctrine,approved
+2024-07,55,Rites marking committed same-sex relationships: Legal Advice,House of Bishops,26,j24-questions,doctrine,approved
+2024-07,56,Prayers of Love & Faith: decision whether an ‘essential matter’,House of Bishops,27,j24-questions,doctrine,approved
+2024-07,57,Prayers of Love & Faith: legality of removing restrictions on standalone services,House of Bishops,27,j24-questions,standalone,approved
+2024-07,58,Doctrine of Marriage: difference of sex not an essential matter,House of Bishops,28,j24-questions,doctrine,approved
+2024-07,59,[February 2023 amendment on the doctrine of marriage: effect on House of Bishops’ decisions],House of Bishops,28,j24-questions,doctrine,approved
+2024-07,60,House of Bishops’ meeting 12 June: voting figures,House of Bishops,28,j24-questions,process,approved
+2024-07,61,Importance of unity shaping of House of Bishops’ discussions,House of Bishops,28,j24-questions,process,approved
+2024-07,62,Multi-parish benefices: conflict of views,House of Bishops,28,j24-questions,provision,approved
+2024-07,63,Trial period for same-sex blessings: pastoral implications,House of Bishops,29,j24-questions,standalone,approved
+2024-07,64,Proposals for delegated episcopal ministry,House of Bishops,29,j24-questions,provision,approved
+2024-07,65,Polyamorous relationships: consideration of blessings,House of Bishops,30,j24-questions,prayers,approved
+2024-07,66,Interim Ministry Guidance: theological rationale,House of Bishops,30,j24-questions,clergy,approved
+2024-07,67,Preface to the Marriage service,House of Bishops,30,j24-questions,doctrine,approved
+2024-07,68,Same-sex marriage: advice to Diocese in Europe clergy,House of Bishops,31,j24-questions,clergy,approved
+2024-07,69,Apology to LGBTQIA+ people: monitoring of impact,House of Bishops,31,j24-questions,welcome,approved
+2024-07,70,Issues in Human Sexuality: replacement document,House of Bishops,31,j24-questions,clergy,approved
+2024-07,71,Living in Love & Faith: reasons for votes against amendment in House of Bishops,House of Bishops,32,j24-questions,process,approved
+2024-07,72,Living in Love & Faith and Prayers of Love & Faith: Anglican Communion views,House of Bishops,32,j24-questions,prayers,approved
+2024-07,75,“Any essential matter”: legal advice,Faith and Order Commission,33,j24-questions,doctrine,approved
+2024-07,79,Experimental use of liturgy under Canon B 5A,Liturgical Commission,35,j24-questions,standalone,approved
+2024-07,81,Involvement in Prayers of Love & Faith since September 2022,Liturgical Commission,35,j24-questions,prayers,approved
+2024-07,82,Legal advice received by Commission or National Liturgical Adviser,Liturgical Commission,36,j24-questions,doctrine,approved
+2024-07,194,Scottish Episcopal Church Canon 22: similar provision in CofE,House of Bishops,81,j24-questions,provision,approved
+2025-02,31,Process for revisiting Synod motion in the light of incorrect or amended legal advice,Standing Orders Committee,19,f25-questions,doctrine,approved
+2025-02,40,Delegated Episcopal Ministry: discussion of impact on dioceses,Dioceses Commission,23,f25-questions,provision,approved
+2025-02,42,Disagreements over LLF: Third order issue or not,Faith and Order Commission,24,f25-questions,provision,approved
+2025-02,43,Prayers of Love & Faith: veracity of contradictory views,Faith and Order Commission,24,f25-questions,doctrine,approved
+2025-02,114,GS Misc 1407: theological rationale for progressing PLF,House of Bishops,54,f25-questions,doctrine,approved
+2025-02,115,Theological basis for allowing clergy/ordinands to enter same sex marriage,House of Bishops,54,f25-questions,clergy,approved
+2025-02,116,GS 2354: Release of legal and theological advice re LLF,House of Bishops,55,f25-questions,doctrine,approved
+2025-02,117,Ongoing use of Issues in Human Sexuality,House of Bishops,55,f25-questions,clergy,approved
+2025-02,118,Discussion of same-sex civil marriage for clergy,House of Bishops,56,f25-questions,clergy,approved
+2025-02,119,2014 Pastoral Guidance: Clergy from other Provinces of the Anglican Communion,House of Bishops,56,f25-questions,clergy,approved
+2025-02,120,LLF/PLF: scenario planning and risk assessments for groups who disagree,House of Bishops,56,f25-questions,provision,approved
+2025-02,121,Delegated Episcopal Ministry: efficacy of approach,House of Bishops,57,f25-questions,provision,approved
+2025-02,122,Assurances for those holding to traditional view of sex and marriage,House of Bishops,57,f25-questions,provision,approved
+2025-02,123,Devolved Episcopal Ministry bishops: viability,House of Bishops,57,f25-questions,provision,approved
+2025-02,124,Prayers of Love & Faith: parishes registering via A Church Near You,House of Bishops,57,f25-questions,prayers,approved
+2025-07,60,The Quiet Revival: young people and churches with ‘traditional’ marriage views,House of Bishops,31,j25-questions,doctrine,approved
+2025-07,65,LLF Programme Board & working groups: membership,House of Bishops,33,j25-questions,process,approved
+2025-07,66,Mechanism for appointing LLF Programme Board members,House of Bishops,33,j25-questions,process,approved
+2025-07,71,LLF and wider sexuality issues: experience of gay monosexuals,House of Bishops,34,j25-questions,welcome,approved
+2025-07,72,LLF: considerations and contingency plans for pausing,House of Bishops,35,j25-questions,process,approved
+2025-07,73,Implementation of LLF and PLF: analysis of effects on small but diverse parishes,House of Bishops,35,j25-questions,prayers,approved
+2025-07,74,Prayers of Love & Faith: Guidance and Pastoral Provision,House of Bishops,35,j25-questions,provision,approved
+2025-07,75,Parishes offering PLF: protection if clergy have different view,House of Bishops,36,j25-questions,provision,approved
+2025-07,76,Delegated Episcopal Ministry & pastoral reassurance: proposals to dioceses,House of Bishops,36,j25-questions,provision,approved
+2025-07,77,Delegated Episcopal Ministry: discussions since last meeting of Synod,House of Bishops,36,j25-questions,provision,approved
+2025-07,78,Delegated Episcopal Ministry: discussions and votes,House of Bishops,37,j25-questions,provision,approved
+2025-07,79,Ongoing status of LLF process,House of Bishops,37,j25-questions,process,approved
+2025-07,82,Canonical status of divorce following same-sex marriage,House of Bishops,38,j25-questions,doctrine,approved
+2025-07,83,Delays to pastoral guidance: support for clergy and ordinands,House of Bishops,38,j25-questions,clergy,approved
+2025-07,84,Advice to bishops re clergy entering same sex marriage,House of Bishops,38,j25-questions,clergy,approved
+2025-07,87,Church of England doctrine on marriage,House of Bishops,39,j25-questions,doctrine,approved
+2025-07,122,Shortfall in ordinand numbers: analysis of impact of LLF process,Ministry Development Board,55,j25-questions,clergy,approved
+2025-07,164,Impact of ‘Delegated Episcopal Ministry’: feedback received,Dioceses Commission,72,j25-questions,provision,approved
+2026-02,74,Perceived institutional homophobia: risks of young people leaving church,Archbishops’ Council,37,f26-questions,welcome,approved
+2026-02,75,Risk Assessment of continuing work on LLF,Archbishops’ Council,37,f26-questions,process,approved
+2026-02,94,Total cost of LLF 2017-2023 and 2023-present,House of Bishops,45,f26-questions,process,approved
+2026-02,95,LLF: total cost of all related work,House of Bishops,45,f26-questions,process,approved
+2026-02,96,LLF: Breakdown of costs and time since inception,House of Bishops,46,f26-questions,process,approved
+2026-02,98,Hours given by members of LLF working groups,House of Bishops,47,f26-questions,process,approved
+2026-02,100,GS Misc 1432: changes of substance or detail to legal advice,House of Bishops,47,f26-questions,doctrine,approved
+2026-02,101,LLF and same sex relationships: Changes to facts since February 2023,House of Bishops,47,f26-questions,process,approved
+2026-02,102,Legal advice to bishops on PLF since February 2024,House of Bishops,48,f26-questions,doctrine,approved
+2026-02,105,Freedom of conscience to use Prayers of Love and Faith: Consideration,House of Bishops,49,f26-questions,provision,approved
+2026-02,106,Prayers of Love & Faith: Plans for further discussion of Canon B 5 commendation,House of Bishops,49,f26-questions,prayers,approved
+2026-02,107,Clergy in Europe: equivalent legal protection to civil partnership and impact on PTO,House of Bishops,49,f26-questions,clergy,approved
+2026-02,108,2014 Pastoral Guidance on same sex marriage: applicability to bishops,House of Bishops,50,f26-questions,clergy,approved
+2026-02,109,Same sex civil marriage and ordination: opportunity to debate legislation,House of Bishops,50,f26-questions,clergy,approved
+2026-02,111,Establishment of working groups post-LLF,House of Bishops,51,f26-questions,process,approved
+2026-02,112,LLF working groups using GS Misc 1429-32 as basis in future,House of Bishops,51,f26-questions,process,approved
+2026-02,113,Pastoral consultative group: addition of lay member,House of Bishops,51,f26-questions,process,approved
+2026-02,114,Actions regarding LLF: review in light of papers on trust,House of Bishops,51,f26-questions,process,approved
+2026-02,115,Discussions of LLF and incentive to become Synod members,House of Bishops,52,f26-questions,process,approved
+2026-02,116,Conversion practices and LLF: update on work towards ban,House of Bishops,52,f26-questions,process,approved
+2026-02,127,Wellbeing of clergy wishing to marry their same sex partner: consideration,House of Bishops,55,f26-questions,clergy,approved
+2026-02,128,Pastoral support for LGBTQIA+ people: provision by dioceses,House of Bishops,55,f26-questions,welcome,approved
+2026-02,129,“Radical Christian Inclusion”: provision by dioceses for LGBTQIA+ people,House of Bishops,55,f26-questions,welcome,approved
+2026-02,130,Advice on working with LGBT+ children and young people in the light of LLF,House of Bishops,55,f26-questions,welcome,approved
+2026-02,131,Additional episcopal support for parishes welcoming LGBTQIA+ inclusion,House of Bishops,56,f26-questions,provision,approved
+2026-02,133,February 2023 Synod apology for harm to LGBTQI+ people: HoB support,House of Bishops,57,f26-questions,welcome,approved
+2026-02,134,Diocesan appointments and allocations: views on LLF matters,House of Bishops,57,f26-questions,process,approved
+2026-02,135,Clergy in same sex civil marriage: opinion of Parliament,House of Bishops,57,f26-questions,clergy,approved
+2026-02,136,Members of the House of Lords in same sex civil marriage: opinion of Parliament,House of Bishops,57,f26-questions,doctrine,approved
+2026-02,137,Prayers of Love and Faith in standalone services: opinion of Parliament,House of Bishops,57,f26-questions,standalone,approved
+2026-02,138,LLF: learning from methodology of the Church in Wales Bench of Bishops,House of Bishops,58,f26-questions,process,approved
+2026-02,139,Consultation with other Anglican Communion provinces,House of Bishops,58,f26-questions,process,approved
+2026-02,140,Reflection on Delegation of Episcopal Ministry,House of Bishops,58,f26-questions,provision,approved
+2026-02,141,Remits of working groups and models of episcopal oversight,House of Bishops,59,f26-questions,provision,approved
+2026-02,148,Episcopal ministry with separate jurisdiction: production of theological rationale,House of Bishops,62,f26-questions,provision,approved
+2026-02,149,Use of PLF: use of criteria to define departure from doctrine,House of Bishops,62,f26-questions,doctrine,approved
+2026-02,150,Liturgical Commission: consultation on standalone/regular services,House of Bishops,63,f26-questions,standalone,approved
+2026-02,151,Liturgical Commission: consultation on use of term ‘bespoke services’,House of Bishops,63,f26-questions,standalone,approved
+2026-02,152,PLF Pastoral Guidance: basis for changes from previous version,House of Bishops,63,f26-questions,prayers,approved
+2026-02,153,Guidance for teams and benefices on use of PLF,House of Bishops,64,f26-questions,prayers,approved
+2026-02,154,Prayers of Love and Faith: use when congregation prefer not to attend,House of Bishops,64,f26-questions,prayers,approved
+2026-02,155,Prayers of Love and Faith: use in standalone services as more unifying,House of Bishops,64,f26-questions,standalone,approved
+2026-02,156,Parishes not willing to use Prayers of Love and Faith: encouragement to advertise,House of Bishops,64,f26-questions,prayers,approved
+2026-02,157,Use of A Church Near You to advertise use of Prayers of Love and Faith: Advice,House of Bishops,65,f26-questions,prayers,approved
+2026-02,158,Request for PCCs to debate a resolution on PLF,House of Bishops,65,f26-questions,prayers,approved
+2026-02,159,Use of Prayers of Love and Faith: monitoring and reporting,House of Bishops,65,f26-questions,prayers,approved
+2026-02,160,GS 2426: Breakdown of figures and systematic ongoing monitoring,House of Bishops,66,f26-questions,process,approved
+2026-02,161,PLF: further work shaped by proportion of survey respondents not using,House of Bishops,66,f26-questions,prayers,approved
+2026-02,162,Statistics on clergy leaving the Church of England due to lack of progress on LLF,House of Bishops,67,f26-questions,clergy,approved
+2026-02,163,Statistics on clergy resigning PTO due to lack of progress on LLF,House of Bishops,67,f26-questions,clergy,approved
+2026-02,164,Discernment processes: pastoral support for candidates in same-sex marriages,House of Bishops,67,f26-questions,clergy,approved
+2026-02,180,Safe boundaries to sexual behaviour: recognition of false teaching,House of Bishops,73,f26-questions,doctrine,approved
+2026-02,223,Replacement of Issues in Human Sexuality: communication with wider church,Ministry Development Board,91,f26-questions,clergy,approved
+2026-02,224,Data on people unable to pursue discernment due to same sex marriage,Ministry Development Board,92,f26-questions,clergy,approved
+2026-02,225,Divorce by lay people in same sex marriage in order to pursue ordination,Ministry Development Board,92,f26-questions,clergy,approved
+2026-02,226,Divorce by transgender/non-binary people in order to pursue ordination,Ministry Development Board,92,f26-questions,clergy,approved
+2026-02,227,Same Sex Marriage Act and discernment of vocations,Ministry Development Board,92,f26-questions,clergy,approved
+2026-02,228,Guidelines for the Professional Conduct of the Clergy: definition of sexual intercourse,Ministry Development Board,93,f26-questions,clergy,approved
+2026-02,238,Time spent on LLF by Synod during current quinquennium,Business Committee,97,f26-questions,process,approved
+2026-02,240,Legislative powers for a Measure and Amending Canon to allow same sex marriage,Business Committee,98,f26-questions,clergy,approved
+2026-07,12,Doctrine of marriage: process to ensure candidates will uphold,Crown Nominations Commission,11,j26-questions,doctrine,approved
+2026-07,14,Meaning of the word ‘intimate’ in relation to LLF process,Faith and Order Commission,12,j26-questions,doctrine,approved
+2026-07,15,Definition of ‘same-sex relationship’,Faith and Order Commission,12,j26-questions,doctrine,approved
+2026-07,16,"Affirmations regarding marriage, sexuality and discipleship: discernment",Faith and Order Commission,12,j26-questions,doctrine,approved
+2026-07,18,Doctrine of Marriage: exploration of Nine Theses,Faith and Order Commission,13,j26-questions,doctrine,approved
+2026-07,86,Commitment to growing younger: strategy for engaging with LGBT+,Archbishops’ Council,41,j26-questions,welcome,approved
+2026-07,104,Dioceses with LGBTQIA+ chaplaincies,House of Bishops,49,j26-questions,welcome,approved
+2026-07,105,LGBTQI+ chaplaincy: assessment of extent at local level,House of Bishops,49,j26-questions,welcome,approved
+2026-07,106,LGBT+ chaplains/pastoral care: consideration of national approach,House of Bishops,50,j26-questions,welcome,approved
+2026-07,107,Clergy in same-sex civil partnerships: support for those in Europe,House of Bishops,50,j26-questions,clergy,approved
+2026-07,108,Rooting out homophobia from processes: provision of examples,House of Bishops,51,j26-questions,welcome,approved
+2026-07,110,"Relationships, Sexuality & Gender working group: criteria for selection",House of Bishops,51,j26-questions,process,approved
+2026-07,114,Involvement of ecumenical partners in working groups on sexuality,House of Bishops,52,j26-questions,process,approved
+2026-07,115,Approvals process for ‘bespoke services’ under Canon B2: wider views,House of Bishops,52,j26-questions,standalone,approved
+2026-07,116,Further legal and theological work after LLF: necessity,House of Bishops,53,j26-questions,process,approved
+2026-07,117,Pastoral Reassurance: steps to put into place,House of Bishops,53,j26-questions,provision,approved
+2026-07,118,Prayers of Love & Faith: monitoring,House of Bishops,53,j26-questions,prayers,approved
+2026-07,119,Monitoring of use of PLF to ensure no departure from doctrine,House of Bishops,54,j26-questions,doctrine,approved
+2026-07,120,Prayers of Love and Faith: remaining uncertainty,House of Bishops,54,j26-questions,prayers,approved
+2026-07,121,Prayers of Love and Faith: guidance on use during a vacancy,House of Bishops,55,j26-questions,prayers,approved
+2026-07,122,LLF and change to ‘bespoke services’: decision making and recording,House of Bishops,55,j26-questions,standalone,approved
+2026-07,123,Teaching on sexual intimacy: proposals to change definition,House of Bishops,55,j26-questions,doctrine,approved
+2026-07,124,Legal position on clergy same-sex marriage: further discussion,House of Bishops,56,j26-questions,clergy,approved
+2026-07,125,Clergy entering same-sex marriage: challenge to legal and FAOC advice,House of Bishops,56,j26-questions,clergy,approved
+2026-07,126,Same-sex civil marriage and discernment for ordination,House of Bishops,56,j26-questions,clergy,approved
+2026-07,139,Continuation on LLF work: impact on number of ordinands,House of Bishops,61,j26-questions,clergy,approved
+2026-07,141,Representation of LGBTQIA+ people at House of Bishops: progress,House of Bishops,62,j26-questions,welcome,approved
+2026-07,144,Doctrine as regulator of faithful conduct,House of Bishops,63,j26-questions,doctrine,approved
+2026-07,163,Ecclesial statements on contested doctrinal matters,House of Bishops,70,j26-questions,doctrine,approved
+2026-07,185,PMM on Sexuality: steps to adequately brief press,Secretary General,78,j26-questions,process,approved
+2026-07,210,Discernment process where candidate transitions after marriage,Ministry Development Board,88,j26-questions,clergy,approved
+2026-11,31,Clergy Wellbeing Covenant: pastoral needs of clergy in same-sex relationship,House of Bishops,18,n26-questions,clergy,approved
+2026-11,34,Definition of marriage in ecclesiastical law,House of Bishops,19,n26-questions,doctrine,approved
+2026-11,35,LGBTQIA+ chaplaincy across dioceses: progress of working group,House of Bishops,19,n26-questions,welcome,approved
+2026-11,36,LGBTQIA+ people: guidance re pressure to adopt celibacy,House of Bishops,20,n26-questions,welcome,approved
+2026-11,37,"Relationships, Sexuality and Gender Working Group: membership",House of Bishops,20,n26-questions,process,approved
+2026-11,38,"Relationships, Sexuality and Gender Working Group: membership",House of Bishops,20,n26-questions,process,approved
+2026-11,39,"Relationships, Sexuality and Gender Working Group: steps to limit further pain",House of Bishops,20,n26-questions,welcome,approved
+2026-11,40,Prayers of Love and Faith: monitoring,House of Bishops,21,n26-questions,prayers,approved
+2026-11,41,Monitoring of Prayers of Love and Faith: collection of usage data,House of Bishops,21,n26-questions,prayers,approved
+2026-11,42,Prayers of Love and Faith: plans for review of commendation,House of Bishops,21,n26-questions,prayers,approved
+2026-11,43,Case for asking Government to disallow CofE to conduct legal marriages,House of Bishops,22,n26-questions,doctrine,approved
+2026-11,45,Abuse & stress-related ill health of LGBTQI+ clergy & laity since start of LLF: data,House of Bishops,22,n26-questions,welcome,approved
+2026-11,46,Abuse & stress-related ill health of LGBTQI+ clergy & laity since start of LLF: data,House of Bishops,23,n26-questions,welcome,approved
+2026-11,47,Apology for treatment of LGBTQI+ people: evidence of concrete actions,House of Bishops,23,n26-questions,welcome,approved
+2026-11,152,People in same-sex marriage unable to pursue discernment: statistics,Ministry Development Board,69,n26-questions,clergy,approved
+2026-11,162,Numbers employed by dioceses in LGBTQIA+ capacity,Ministry Development Board,73,n26-questions,welcome,approved
+2026-11,163,Statistics re ordained ministers in same-sex civil partnerships,Ministry Development Board,73,n26-questions,clergy,approved
+2026-11,200,Role Profile & Person Specification: reference to doctrine of marriage,Crown Nominations Commission,86,n26-questions,doctrine,approved
+2026-11,202,"Relationships, Sexuality & Gender Working Group: female and LGBTQIA+ scholars",Faith and Order Commission,87,n26-questions,welcome,approved

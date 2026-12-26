@@ -1,19 +1,62 @@
 #!/usr/bin/env python3
-"""Build docs/safeguarding.html from the CSV files in data/archive/.
+"""Build a timeline page for each topic from its CSV files.
+
+    python3 agent/make_timeline.py                 every topic
+    python3 agent/make_timeline.py safeguarding    one topic
 
 Every fact on the page comes from those files, and every item names its
 published sources. The script stops if a source is missing, if a vote does not
 have all three Houses, or if a tag points at an unknown item or issue.
 Votes are House totals only: no member is linked to a vote.
 """
-import csv, html, sys
+import csv, html, subprocess, sys
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data" / "archive"
-OUT = ROOT / "docs" / "safeguarding.html"
+
+# What differs between topics. Everything else on a page comes from its data files.
+TOPICS = {
+    "safeguarding": {
+        "data": "data/archive", "out": "docs/safeguarding.html",
+        "title": "Safeguarding at General Synod", "span": "February 2025 to December 2026", "questions": "Questions on safeguarding",
+        "from": date(2025, 1, 20), "to": date(2027, 1, 20), "draft": False,
+        "axis": lambda s: "%b" if s in ("2026-11", "2026-12") else "%b %Y",
+        "intro": """<p>In February 2025 Synod chose a more independent safeguarding structure, but not the fullest version put to it, and approved a new Code of Practice on allegations. It approved a redress scheme for survivors that July. In December 2026 a newly elected Synod met online to amend the allegations Code, and the House of Laity approved the change by one vote, 69 to 68.</p>
+<p>This page lists the business in order, with links to the Church of England’s own documents.</p>""",
+        "about": """<p><b>Votes.</b> Only House totals are shown. A vote records what was decided, not why anyone voted as they did. A show of hands leaves no figures.</p>
+<p><b>Related business.</b> The Clergy Conduct Measure and its Rules cover all complaints about clergy conduct, not only safeguarding, so they are marked as related.</p>
+<p><b>Questions.</b> The lists were chosen by reading question titles, and the text where a title was unclear, so some may be missing. Titles are those in the Questions Notice Papers. Titles in square brackets are ours, used where the original names a person whose case is being asked about.</p>
+<p><b>Gaps.</b> No Report of Proceedings was available for November or December 2026 when this was made. Videos are linked only for those two sessions. Their start times come from YouTube’s automatic captions and may be a few seconds out.</p>
+<p><b>Page numbers</b> are those of the PDF file, not the printed page.</p>""",
+    },
+    "llf": {
+        "data": "data/archive/llf", "out": "docs/living-in-love-and-faith.html",
+        "title": "Living in Love and Faith at General Synod", "span": "February 2023 to November 2026", "questions": "Questions on LLF",
+        "from": date(2023, 1, 20), "to": date(2027, 2, 20), "draft": False,
+        "axis": lambda s: "%b ’%y",
+        "intro": """<p>In February 2023 Synod backed the bishops’ response to Living in Love and Faith (LLF), which included prayers for same-sex couples, and endorsed their decision not to propose any change to the doctrine of marriage. The House of Bishops commended the prayers for use in regular services that December. Synod asked in November 2023 and July 2024 for steps towards standalone services. In January 2026 the bishops said these would need Synod’s formal approval, and in February 2026 Synod agreed to end the LLF programme by that July.</p>
+<p>This page lists the business in order, with links to the Church of England’s own documents. LLF itself began earlier, in 2017 (<a href="https://www.churchofengland.org/sites/default/files/2026-09/february-group-of-sessions-2026_0.pdf#page=99">Report of Proceedings, February 2026, PDF p. 99</a>).</p>""",
+        "about": """<p><b>Votes.</b> Only House totals are shown. A vote records what was decided, not why anyone voted as they did or what they believe. A show of hands leaves no figures.</p>
+<p><b>Votes by Houses.</b> A motion or amendment put to a vote by Houses needs a majority in each of the three Houses. Some were lost although more members voted for them than against. In a vote of the whole Synod only the overall total counts; the House figures come from the voting report.</p>
+<p><b>Names.</b> Bishops are named by office. Other members who moved motions or amendments are shown only as clergy or lay members; their names are in the linked Order Papers.</p>
+<p><b>Amendments.</b> The short descriptions are ours. The full wording is in the linked Order Paper.</p>
+<p><b>Questions.</b> The lists were chosen from question titles, with the text read where a title was unclear, so some may be missing. Titles are those in the Questions Notice Papers. Titles in square brackets are ours, used where the original names a member. Questions about gender identity or conversion practices are included only where they were asked as part of LLF.</p>
+<p><b>Statements by the House of Bishops</b> are included where they decided what happened to a Synod motion. They are taken from papers published for Synod.</p>
+<p><b>Page numbers</b> are those of the PDF file, not the printed page.</p>""",
+    },
+}
+
+if len(sys.argv) != 2:
+    for name in TOPICS:
+        subprocess.run([sys.executable, __file__, name], check=True)
+    sys.exit()
+if sys.argv[1] not in TOPICS:
+    sys.exit(f"unknown topic: choose from {', '.join(TOPICS)}")
+TOPIC = TOPICS[sys.argv[1]]
+DATA = ROOT / TOPIC["data"]
+OUT = ROOT / TOPIC["out"]
 HOUSES = ["Bishops", "Clergy", "Laity"]
 
 
@@ -164,7 +207,6 @@ def card(i):
     if i["scope"] == "related":
         where.append("Related business")
     kids = [a for a in items if a["parent"] == i["item"]]
-    procedural = bool(kids) and all(a["kind"] == "procedural" for a in kids)
     out = [f'<article class="item" id="{anchor(i["item"])}" {attrs(i)}>',
            f'<p class="when">{h(" · ".join(where))}</p><h3>{h(i["title"])}</h3>']
     if i["moved_by"]:
@@ -176,7 +218,7 @@ def card(i):
         lis = "".join(
             f'<li data-q="{h(q["issue"])}"><a href="{h(docs[q["source"]]["url"])}#page={h(q["pdf_page"])}">Q{h(q["number"])}</a> {h(q["title"])} <span class="how">{h(q["answered_by"])}</span></li>'
             for q in qs)
-        out.append(f'<details><summary>Questions on safeguarding<span class="ql"></span> (<span class="qn">{len(qs)}</span>)</summary><ul class="qs">{lis}</ul></details>')
+        out.append(f'<details><summary>{TOPIC["questions"]}<span class="ql"></span> (<span class="qn">{len(qs)}</span>)</summary><ul class="qs">{lis}</ul></details>')
     elif i["kind"] in ("motion", "deemed"):
         out.append(outcome(i))
         if i["item"] in votes:
@@ -185,8 +227,9 @@ def card(i):
         sub = "".join(
             f'<li id="{anchor(a["item"])}"><p>{f'<b>{h(a["item_no"])}</b> ' if a["item_no"] else ""}{h(a["title"])}. <span class="how">{h(a["moved_by"])}</span></p>{outcome(a)}'
             + (vote_table(a["item"]) if a["item"] in votes else "") + (f'<p class="note"><b>Check the source:</b> {h(a["note"])}</p>' if a["note"] else "") + refs(a) + "</li>" for a in kids)
-        word = "procedural motion" if procedural else "amendment"
-        out.append(f'<details><summary>{len(kids)} {word}{"s" if len(kids) > 1 else ""}</summary><ul class="am">{sub}</ul></details>')
+        counts = [(sum(a["kind"] == k for a in kids), w) for k, w in (("amendment", "amendment"), ("procedural", "procedural motion"))]
+        words = " and ".join(f'{n} {w}{"s" if n > 1 else ""}' for n, w in counts if n)
+        out.append(f'<details><summary>{words}</summary><ul class="am">{sub}</ul></details>')
     if i["note"]:
         out.append(f'<p class="note"><b>Check the source:</b> {h(i["note"])}</p>')
     out.append(refs(i))
@@ -199,8 +242,8 @@ def card(i):
 # --- visual timeline ---------------------------------------------------------
 # One lane per issue on a true time scale. On a narrow screen the same list is
 # laid out down the page instead (see the CSS), so nothing scrolls sideways.
-T0, T1 = date(2025, 1, 20), date(2027, 1, 20)
-MARK = {"motion": "decided", "deemed": "decided", "presentation": "shown", "paper": "shown", "milestone": "outside"}
+T0, T1 = TOPIC["from"], TOPIC["to"]
+MARK = {"motion": "decided", "deemed": "decided", "presentation": "shown", "paper": "shown", "milestone": "outside", "amendment": "decided", "procedural": "decided"}
 
 
 def when(d):
@@ -233,9 +276,11 @@ def moment_li(m):
     i = by_id[m["item"]]
     d = m["date"] or i["date"]
     late = " late" if x(d) > 85 else ""
-    return (f'<li class="{m["place"]}{late}" style="--x:{x(d)}%"><a href="#{anchor(i["item"])}" aria-describedby="t-{anchor(i["item"])}">'
+    # An item can appear in more than one lane, and each box needs its own id.
+    box = "t-" + anchor(i["item"]) + ("-" + m["issue"] if sum(n["item"] == m["item"] for n in summary) > 1 else "")
+    return (f'<li class="{m["place"]}{late}" style="--x:{x(d)}%"><a href="#{anchor(i["item"])}" aria-describedby="{box}">'
             f'<i class="dot {MARK[i["kind"]]}" aria-hidden="true"></i><span class="lab"><time>{when(d).strftime("%b %Y")}</time> {h(m["label"])}</span></a>'
-            f'<div class="tip" id="t-{anchor(i["item"])}" hidden>{tip(m, i)}</div></li>')
+            f'<div class="tip" id="{box}" hidden>{tip(m, i)}</div></li>')
 
 
 lanes = ""
@@ -243,7 +288,7 @@ for k in dict.fromkeys(m["issue"] for m in summary):
     ms = sorted((m for m in summary if m["issue"] == k), key=lambda m: when(m["date"] or by_id[m["item"]]["date"]))
     rel = ' <span class="how">related</span>' if all(by_id[m["item"]]["scope"] == "related" for m in ms) else ""
     lanes += f'<div class="lane"><h3>{h(issues[k]["name"])}{rel}</h3><ol>{"".join(map(moment_li, ms))}</ol></div>'
-grid = "".join(f'<span style="--x:{x(s["start"])}%">{when(s["start"]).strftime("%b" if s["session"] in ("2026-11", "2026-12") else "%b %Y")}</span>' for s in sessions)
+grid = "".join(f'<span style="--x:{x(s["start"])}%">{when(s["start"]).strftime(TOPIC["axis"](s["session"]))}</span>' for s in sessions)
 glance = f"""<section id="glance"><h2>At a glance</h2>
 <p class="key"><span><i class="dot decided"></i> Decided by Synod</span><span><i class="dot shown"></i> Presentation or paper</span><span><i class="dot outside"></i> Outside Synod</span></p>
 <div class="chart"><div class="axis" aria-hidden="true">{grid}</div>{lanes}</div>
@@ -267,12 +312,15 @@ counted = "".join(
     for k, v in sorted(votes.items(), key=lambda kv: (by_id[kv[0]]["date"], list(votes).index(kv[0]))))
 opts = "".join(f'<option value="{h(k)}">{h(v["name"])}</option>' for k, v in issues.items())
 
+NOINDEX = '<meta name="robots" content="noindex">\n' if TOPIC["draft"] else ""
+BANNER = '<p class="note"><b>Draft, not published.</b></p>\n' if TOPIC["draft"] else ""
+
 page = f"""<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Safeguarding at General Synod, February 2025 to December 2026</title>
+{NOINDEX}<title>{TOPIC["title"]}, {TOPIC["span"]}</title>
 <style>
 :root {{ --bg:#faf8f4; --fg:#1f1d1a; --muted:#6b655c; --line:#e2dcd2; --accent:#5b2a86; --accent2:#8a1538; --row:#ffffff; --row2:#f4f0e8; --chip:#ece6da; }}
 @media (prefers-color-scheme: dark) {{ :root {{ --bg:#17161a; --fg:#ece8e1; --muted:#a39c92; --line:#34313a; --accent:#c9a6ec; --accent2:#f0a3b6; --row:#1f1e23; --row2:#25232a; --chip:#2e2b34; }} }}
@@ -361,23 +409,18 @@ th, td {{ padding:4px 12px 4px 0; text-align:left; vertical-align:top; border-bo
 </style>
 </head>
 <body><div class="wrap">
-<h1>Safeguarding at General Synod<small>What Synod debated and decided, February 2025 to December 2026</small></h1>
-<p>In February 2025 Synod chose a more independent safeguarding structure, but not the fullest version put to it, and approved a new Code of Practice on allegations. It approved a redress scheme for survivors that July. In December 2026 a newly elected Synod met online to amend the allegations Code, and the House of Laity approved the change by one vote, 69 to 68.</p>
-<p>This page lists the business in order, with links to the Church of England’s own documents.</p>
+{BANNER}<h1>{TOPIC["title"]}<small>What Synod debated and decided, {TOPIC["span"]}</small></h1>
+{TOPIC["intro"]}
 {glance}
 <nav aria-label="Sessions">{"".join(nav)}<a href="#votes">All counted votes</a><a href="#about">About this page</a></nav>
 <div class="bar" id="bar" hidden><label>Issue <select id="f"><option value="">All issues</option>{opts}</select></label>
-<label><input type="checkbox" id="rel" checked> Include related business</label><span id="c" role="status"></span></div>
+<label{"" if any(i["scope"] == "related" for i in items) else " hidden"}><input type="checkbox" id="rel" checked> Include related business</label><span id="c" role="status"></span></div>
 {"".join(blocks)}
 <section id="votes"><h2>All counted votes</h2>
 <p class="when">For, against, abstained, in each House</p>
 <div class="scroll"><table class="all"><thead><tr><th scope="col">Date</th><th scope="col">Item</th><th scope="col">Bishops</th><th scope="col">Clergy</th><th scope="col">Laity</th><th scope="col">Result</th></tr></thead><tbody>{counted}</tbody></table></div></section>
 <section id="about"><h2>About this page</h2>
-<p><b>Votes.</b> Only House totals are shown. A vote records what was decided, not why anyone voted as they did. A show of hands leaves no figures.</p>
-<p><b>Related business.</b> The Clergy Conduct Measure and its Rules cover all complaints about clergy conduct, not only safeguarding, so they are marked as related.</p>
-<p><b>Questions.</b> The lists were chosen by reading question titles, and the text where a title was unclear, so some may be missing. Titles are those in the Questions Notice Papers. Titles in square brackets are ours, used where the original names a person whose case is being asked about.</p>
-<p><b>Gaps.</b> No Report of Proceedings was available for November or December 2026 when this was made. Videos are linked only for those two sessions. Their start times come from YouTube’s automatic captions and may be a few seconds out.</p>
-<p><b>Page numbers</b> are those of the PDF file, not the printed page.</p>
+{TOPIC["about"]}
 </section>
 </div>
 <script>
