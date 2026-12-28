@@ -11,6 +11,54 @@ status: draft
 speeches: {712: B, 1239: C, 1324: C, 1589: L, 1723: L, 1896: C, 2026: C, 2248: B, 2584: L, 2756: L, 2975: B, 3107: C, 3279: L, 3429: L, 3695: L, 3895: B, 4090: C, 4250: L, 4495: L, 4618: L, 4722: L, 4927: C, 5117: B, 5330: C, 5476: C, 5580: L, 5728: C, 6100: L, 6187: B, 6432: L, 6607: B, 6840: B}
 chair: [613, 2913]
 mover: [712, 6187, 6840]
+# Checks of points against the paper, GS 2473 with its annex GS 2473A (one PDF of 242 pages).
+# result: matches (the paper says this), partly, or differs. page: the page of the PDF.
+paper: https://www.churchofengland.org/sites/default/files/2026-12/GS-2473-Amending-Code-of-Practice.pdf
+checks:
+  "Concerns fall into gaps":
+    - {result: matches, page: 3, text: "The paper says the Charity Commission raised concerns about allegations involving adults not assessed as vulnerable, and that the main amendment adds a duty to refer non-safeguarding allegations so they are always followed up."}
+    - {result: matches, page: 49, text: "Paragraphs 1.1.2 and 1.1.3 of the Code require the referral to be made in writing and a record of it kept."}
+  "The regulator expects action this year":
+    - {result: partly, page: 10, text: "The summary on page 1 says the Charity Commission asked for the changes by the end of 2026. Paragraph 28 prints the deadline as 31 December 2027. The mover said that is a misprint."}
+  "Safeguarding professionals support it":
+    - {result: matches, page: 3, text: "The paper says the consensus of safeguarding professionals who use the Code daily is that it has worked well."}
+    - {result: partly, page: 9, text: "In the consultation, 50% of safeguarding professionals said the triage section was robust enough and 47% said the threshold tool helps decision making."}
+  "The consultation shows doubt":
+    - {result: partly, page: 9, text: "The paper says 47% said the threshold tool helps decision making. It does not say 53% found it unhelpful: that is the remainder, and the paper does not say how the others answered."}
+    - {result: matches, page: 9, text: "Five members of clergy responded, out of 51 people."}
+    - {result: differs, page: 9, text: "One speaker said five diocesan safeguarding officers responded. The paper lists five Parish Safeguarding Officers, and separately 27 Church of England safeguarding professionals."}
+  "The consultation was wider":
+    - {result: matches, page: 9, text: "The paper lists 27 Church of England safeguarding professionals and five external safeguarding professionals among 51 people who responded."}
+  "More work is coming in February":
+    - {result: matches, page: 3, text: "A footnote says work to strengthen the non-safeguarding pathways will be presented to Synod in February 2027."}
+  "The tool is mandated but outside Synod's control":
+    - {result: matches, page: 49, text: "Paragraph 1.1.1 says the officer must \"decide whether the matter falls within the scope of this Code, using the Threshold Tool to inform that decision\"."}
+    - {result: matches, page: 52, text: "The Code names the threshold tool twice: in paragraph 1.1.1 and once in the guidance that follows."}
+  "The vote is on the Code only":
+    - {result: matches, page: 10, text: "Paragraph 26 says only the amendments to the Code's requirements, on pages 2 to 4 of GS 2473A, are subject to Synod's approval."}
+  "The tool only informs the decision":
+    - {result: matches, page: 199, text: "The tool opens with a series of questions for the officer and says it \"does not replace professional judgement\". It repeats that on most of its pages."}
+  "Guidance can be fixed quickly":
+    - {result: matches, page: 10, text: "Paragraph 26 says amendments to guidance do not need Synod's approval."}
+  "A promise is not a process":
+    - {result: matches, page: 197, text: "The Code and the tool say nothing about who reviews the tool, how often, or how a new version takes effect."}
+  "The tool is flawed":
+    - {result: matches, page: 231, text: "The tool says of spiritual abuse: \"Rather than being a distinct category of abuse, it is a specific form of psychological and emotional abuse\"."}
+    - {result: matches, page: 239, text: "Eight pages later it says: \"The Church of England recognises spiritual abuse as a distinct form of harm.\""}
+    - {result: matches, page: 225, text: "Fraud and \"sexualised pressure, persistent propositioning\" sit in the middle level of the tool, where professional judgement is required. The row they sit in is headed as offences against \"an adult at risk\"."}
+  "No protection against false complaints":
+    - {result: matches, page: 136, text: "The words \"malicious\" and \"vexatious\" do not appear in the paper. \"False\" appears once, where the paper says the officer's role is not to decide whether an allegation is true or false."}
+    - {result: matches, page: 85, text: "The Code says complainants and respondents cannot appeal decisions of the case management group. They can use the complaints procedure if they think the Code was not followed."}
+    - {result: matches, page: 183, text: "Paragraph 6.15 requires the outcome to be recorded in the case files, and in the clergy personal file \"where appropriate\", even if the risk was found to be unsubstantiated."}
+    - {result: matches, page: 62, text: "The paper mentions a trauma-informed approach eight times, each time about complainants or victims and survivors."}
+  "No assessment of capacity":
+    - {result: matches, page: 3, text: "The covering note has no assessment of the effect on diocesan safeguarding teams' workload."}
+  "Too little time to scrutinise":
+    - {result: partly, page: 1, text: "Speakers gave the length as 232 to 252 pages. The PDF has 242."}
+  "The timing could not be helped":
+    - {result: matches, page: 10, text: "The paper says Synod was dissolved on 14 July 2026, the new Synod came into being on 17 November, and the House of Bishops issued the Code on 18 November. The consultation took place in July."}
+  "Only the bishops have scrutinised it":
+    - {result: partly, page: 10, text: "The paper says the House of Bishops issued the amending Code on 18 November. It does not describe what scrutiny the House gave it."}
 # Questions put to the mover or the chair that are not claims for or against the motion.
 questions:
   - {text: "How do the amendments apply in the Channel Islands, which are separate legal jurisdictions?", moments: [1239]}

@@ -64,6 +64,16 @@ def render(meta, nodes, roots, public=False):
         reply = "No reply in the debate" if not r else ("1 reply" if r == 1 else f"{r} replies")
         ack = f'<span class="ack">✓ Accepted by speakers on the other side</span>{times(n["ack"])}' if n["ack"] else ""
         return f'<p class="src st"><span class="{"rep" if r else "norep"}">{reply}</span>{ack}</p>'
+    checks = meta.get("checks", {}); paper = meta.get("paper", "")
+    for t in checks:
+        if t not in nodes: raise SystemExit(f"check for undefined claim: {t}")
+    MARK = {"matches": ("✓", "Matches the paper"), "partly": ("≈", "Partly matches the paper"), "differs": ("✗", "Differs from the paper")}
+    def checked(title):
+        cs = checks.get(title, [])
+        if not cs: return ""
+        items = "".join(f'<li class="{c["result"]}"><span class="m" aria-hidden="true">{MARK[c["result"]][0]}</span><span><strong>{MARK[c["result"]][1]}.</strong> {e(c["text"])} '
+                        f'<a class="t" href="{e(paper)}#page={c["page"]}" target="_blank" rel="noopener">PDF page {c["page"]}</a></span></li>' for c in cs)
+        return f'<div class="chk"><p>Checked against GS 2473</p><ul>{items}</ul></div>'
     def times(moments):
         return "".join(f'<a class="t" href="{e(V)}&amp;t={m}s" target="_blank" rel="noopener">{clock(m)}</a>' for m in moments)
     def card(entry, parent_side, depth):
@@ -75,7 +85,7 @@ def render(meta, nodes, roots, public=False):
         kids = "".join(card(k, cls, depth + 1) for k in n["kids"])
         return (f'<li class="node {cls}" id="{slug(n["title"])}"><div class="box"><span class="tag"><span aria-hidden="true">{sign}</span> {tag}</span>'
                 f'<h4>{e(n["title"])}</h4><p>{e(n["text"])}</p><p class="src"><span class="n">{who(n["moments"])}</span>{times(n["moments"])}</p>'
-                f'<p class="src hs">{houses(n["moments"])}</p>{status(n)}</div>'
+                f'<p class="src hs">{houses(n["moments"])}</p>{status(n)}{checked(n["title"])}</div>'
                 + (f'<ul class="kids">{kids}</ul>' if kids else "") + "</li>")
     def diagram(r):
         """Boxes and lines: the contention on the left, points in the next column, replies to the right."""
@@ -108,7 +118,7 @@ def render(meta, nodes, roots, public=False):
         root = f'<div class="d root" style="left:0;top:{y0:.0f}px;width:{W0}px;height:{H0}px"><span>{e(n["text"])}</span></div>'
         return (f'<div class="dscroll" tabindex="0" role="group" aria-label="Diagram of the argument. The same content is set out in full below.">'
                 f'<div class="diagram" style="width:{width}px;height:{height:.0f}px"><svg width="{width}" height="{height:.0f}" aria-hidden="true">{paths}</svg>{root}{"".join(boxes)}</div></div>'
-                f'<p class="dnote">Each line joins a point to the claim it supports (green, +) or opposes (red, −). The number is how many speeches made the point, and a thicker line means more speeches. A tick means speakers on the other side accepted the point. A box with nothing to its right got no reply. A dashed box repeats a point shown elsewhere. Choose a box to read the point in full.</p>')
+                f'<p class="dnote">Each line joins a point to the claim it supports (green, +) or opposes (red, −). The number is how many speeches made the point, and a thicker line means more speeches. A tick means speakers on the other side accepted the point. A box with nothing to its right got no reply. A dashed box repeats a point shown elsewhere. Checks against the paper are in the full text below. Choose a box to read the point in full.</p>')
     out = []
     for r in roots:
         n = nodes[r]
@@ -165,7 +175,7 @@ ul { list-style:none; margin:0; padding:0; }
 .box p { font-size:.95rem; margin:0 0 6px; }
 .src { font-size:.78rem !important; color:var(--muted); display:flex; flex-wrap:wrap; gap:3px 6px; align-items:center; margin:0 !important; }
 .src .n { margin-right:4px; }
-a.t { font:.76rem system-ui, sans-serif; background:var(--chip); color:var(--fg); text-decoration:none; border-radius:999px; padding:0 7px; font-variant-numeric:tabular-nums; }
+a.t { white-space:nowrap; font:.76rem system-ui, sans-serif; background:var(--chip); color:var(--fg); text-decoration:none; border-radius:999px; padding:0 7px; font-variant-numeric:tabular-nums; }
 a.t:hover, a.t:focus-visible { outline:2px solid var(--accent); }
 .dscroll { overflow-x:auto; margin:0 0 6px; padding:4px 2px 10px; }
 .diagram { position:relative; margin:0 auto; font:13px/1.25 system-ui, sans-serif; }
@@ -183,6 +193,11 @@ a.t:hover, a.t:focus-visible { outline:2px solid var(--accent); }
 .src.hs { margin-top:3px !important; }
 .src.st { margin-top:3px !important; }
 .norep { font-weight:600; }
+.chk { margin-top:8px; padding-top:6px; border-top:1px dashed var(--line); font:.82rem/1.4 system-ui, sans-serif; }
+.chk p { font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:0 0 3px; }
+.chk li { display:flex; gap:6px; margin:0 0 4px; }
+.chk .m { font-weight:700; width:1em; flex:none; }
+.chk .matches .m { color:var(--for); } .chk .differs .m { color:var(--against); } .chk .partly .m { color:var(--muted); }
 .ack { color:var(--for); font-weight:600; margin-left:8px; }
 .d.for .s { color:var(--for); } .d.against .s { color:var(--against); }
 .d.root { background:var(--row); border:2px solid var(--accent); font:15px/1.3 Georgia, serif; text-align:center; justify-content:center; }
@@ -222,6 +237,7 @@ __MAPS__
 <li>It maps what was argued, not who was right. The order of boxes carries no weight.</li>
 <li>Four measures are shown for each point, and none of them is a judgement of how strong it is. <strong>Speeches</strong>: how many speeches made the point. The chair chooses who is called, so this also reflects who got to speak. <strong>Houses</strong>: how those speeches divide between bishops, clergy and laity. <strong>Replies</strong>: whether anyone answered the point in the debate. A reply is not a refutation, and "no reply" does not mean the point was accepted. <strong>Accepted by the other side</strong>: a speaker arguing the other way granted the point, in whole or in part.</li>
 <li>Each box is a summary in the archive's words of points made by one or more speakers. The grouping is a judgement. Nothing has been added that was not said.</li>
+<li><strong>Checked against GS 2473</strong>: where a point rests on what the paper says, the page shows whether the paper bears it out, with a link to the page of the PDF. The check covers what the paper says, not whether the point is a good one. Points that do not rest on the paper have no check.</li>
 <li>Speakers are not named. Follow a time link to hear the speech.</li>
 <li>Source: the Church of England's <a href="__VIDEO__">video of the session</a>, through YouTube's automatic captions, which mishear some words. The official Report of Proceedings is not yet published.</li>
 <li>__NCLAIMS__ claims drawn from __NSPEECH__ speeches. The map is kept as an Argdown text file, <code>data/arguments/2026-12-item-500.argdown</code>.</li>
