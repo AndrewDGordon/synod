@@ -1,0 +1,68 @@
+===
+title: "The debate on the amending safeguarding Code of Practice, 12 December 2026"
+session: 2026-12
+item: "2026-12/500"
+video: https://www.youtube.com/watch?v=GJhzu0j3Yik
+status: draft
+# Start of each speech, in seconds into the video. A claim's "speeches" count is the number of
+# distinct speeches its moments fall in. The mover spoke at 712, 6187 and 6840; the mover of the
+# adjournment at 6100. Rulings from the chair (613, 2913) are not counted as speeches.
+speeches: [712, 1239, 1324, 1589, 1723, 1896, 2026, 2248, 2584, 2975, 3107, 3279, 3429, 3695, 3895, 4090, 4250, 4495, 4618, 4722, 4927, 5117, 5330, 5476, 5580, 5728, 6100, 6187, 6432, 6607, 6840]
+chair: [613, 2913]
+mover: [712, 6187, 6840]
+# Questions put to the mover or the chair that are not claims for or against the motion.
+questions:
+  - {text: "How do the amendments apply in the Channel Islands, which are separate legal jurisdictions?", moments: [1239]}
+  - {text: "Who set the timetable, why was the Code not debated in November, and why an online meeting?", moments: [2026]}
+  - {text: "How will risk decisions be recorded and reviewed, and how can a person affected seek a review?", moments: [2123]}
+  - {text: "Will the non-safeguarding pathways due in February be legislation that Synod can shape?", moments: [3429]}
+  - {text: "Can people see and correct records held about them, and will the outcome of a dismissed complaint stay with the allegation?", moments: [3784, 3859]}
+  - {text: "Would deferring the Code put the Church in serious conflict with the Charity Commission?", moments: [4047]}
+  - {text: "Who will update the threshold tool, when, and what will Synod's role be?", moments: [5090, 5291]}
+  - {text: "What does \"unsubstantiated\" mean, and can the guidance treat such complaints with more nuance?", moments: [5203]}
+===
+
+// An argument map of one debate. Each claim is a summary in the archive's own words of points made
+// by speakers; {moments: [...]} gives the seconds into the video where the point is made.
+// Under a claim, "+" marks a point made in support of it and "-" a point made against it.
+// Source: YouTube's automatic captions of the Church of England's video. Draft, to be checked
+// against the Report of Proceedings when it is published.
+
+[Approve the Code now]: Synod should approve the amending Code of Practice at this session. {outcome: "Carried in all three Houses: Bishops 19 to 1, Clergy 93 to 45, Laity 69 to 68, with three recorded abstentions in each House.", moments: [7364]}
+  + <Concerns fall into gaps>: Serious concerns that are not safeguarding matters now have nowhere clear to go. The amendments require a recorded decision on every concern and an active referral to the right person or body. {moments: [876, 1896, 2324, 2975, 3509, 4176, 4927, 6187]}
+  + <The regulator expects action this year>: The changes come from the action plan agreed with the Charity Commission, due by December 2026. The Commission wants faster progress and reasonable steps to protect everyone, not only children and vulnerable adults. {moments: [795, 3182, 4722, 4807, 5580, 6187, 6997]}
+    - <The deadline is arbitrary>: The end-of-year date is arbitrary. A regulator should accept that a new Synod taking two more months to get the Code right matters more than meeting it. {moments: [1401, 5330, 5409]}
+      - <Missing it would be very difficult>: A member who met the Commission during the year said that not passing the Code would be very difficult, and the mover said the Commission is watching for urgency. {moments: [4807, 6997]}
+    - <Headlines should not decide it>
+  + <Rejection would look bad>: Failing to pass the Code would look to the outside world like prevarication, and would bring damaging headlines. {moments: [3182, 4176]}
+    - <Headlines should not decide it>: How the regulator sees progress, and what the headlines might say, should not be the main drivers. Making the avoidance of bad headlines a principle of governance leads to bad governance. {moments: [5330, 5787]}
+  + <Safeguarding professionals support it>: Members with professional safeguarding experience, and diocesan safeguarding staff they had consulted, support the amendments and the use of a threshold. Synod is not the safeguarding professional and, as it moves towards independent safeguarding, should scrutinise without controlling the detail of practice. {moments: [1896, 1975, 3107, 3279, 3354, 4090, 5662, 6525, 6607, 6916]}
+    - <The consultation shows doubt>: The consultation points the other way. Of those consulted, 53% did not find the threshold tool useful, and few diocesan safeguarding officers or clergy responded. One diocesan safeguarding officer is reported as saying the figures show a lack of confidence. {moments: [1479, 1809, 3895, 5013]}
+      - <The consultation was wider>: The mover said the consultation was wider than described: 27 Church of England safeguarding professionals and five external professionals responded. {moments: [6840]}
+  + <Thresholds are normal practice>: Schools, child protection and local authorities all work with thresholds, and their guidance is updated by officials, not by Parliament. Adopting the same approach ends church exceptionalism; it does not continue it. {moments: [3354, 4090, 4176, 5580]}
+  + <Triage helps staff and survivors>: Clear triage takes away the overload of everything being sent to safeguarding teams, and clear pathways protect victims and survivors, not the institution. {moments: [2975, 6916]}
+    - <No assessment of capacity>: The amendments add mandatory duties for diocesan safeguarding teams, some facing cutbacks, and Synod was given no assessment of whether they have the capacity. {moments: [1239]}
+    - <It protects the institution>: The scheme looks designed to tick boxes and protect the institution and its reputation. {moments: [1479]}
+  + <More work is coming in February>: The paper says further work on non-safeguarding pathways will come to Synod in February 2027. That is the place to settle what happens to serious matters that are not safeguarding. {moments: [3429, 3509, 3597]}
+  + <Delay leaves the gaps open>: Waiting means more months in which the gaps stay unplugged, after years in which the Church has been too slow on safeguarding. {moments: [2400, 4176, 6272]}
+  - <The tool is mandated but outside Synod's control>: Paragraph 1.1.1 of the Code requires safeguarding officers to use the threshold tool. So approving the Code approves the tool, which Synod can neither amend nor approve. The tool is "half in, half out" of the Code. {moments: [1324, 1723, 1809, 2123, 2584, 4334, 4418, 4927, 5787]}
+    - <The vote is on the Code only>: The motion concerns the Code. The tool was circulated for information and is not what Synod is asked to approve, so objections to the tool are beside the point. {moments: [613, 712, 1046, 2400, 5476, 5580]}
+    - <The tool only informs the decision>: The Code says the tool is used "to inform" the decision. It is a list of questions for the officer to ask, and professional judgement remains. {moments: [971, 6432, 6525, 6607]}
+    - <Guidance can be fixed quickly>: Because the tool is guidance and not part of the Code, it can be revised quickly without a full Synod process. The mover undertook to review it urgently and openly. Better to approve now and improve in the light of experience. {moments: [971, 1046, 2400, 2975, 3597, 3695, 6607, 6916]}
+      - <A promise is not a process>: Synod is being asked to trust that the tool will be improved. Nothing in the Code says who reviews the tool, how often, with whom, or what part Synod will have. {moments: [1809, 2664, 4618, 5090, 5291]}
+  - <The tool is flawed>: The tool is inconsistent and too complex. It treats spiritual abuse both as a distinct form of harm and as not a distinct category, and is unclear whether it covers all adults or only vulnerable adults. {moments: [1479, 1809, 2664, 4495, 4572, 5013, 5878]}
+    - <Guidance can be fixed quickly>
+  - <No protection against false complaints>: The Code gives no way to weed out false or malicious complaints and no appeal. Unsubstantiated allegations stay on a cleric's file, and a trauma-informed approach is offered to complainants but not respondents. Schools handle this better. {moments: [1401, 1589, 1673, 3784, 5203]}
+    - <Records protect clergy>: Recording vexatious complaints protects clergy, because it shows a pattern to senior staff who come later. {moments: [3182]}
+    - <More work is coming in February>
+  - <Too little time to scrutinise>: More than half the members are new. They had three weeks in Advent to read over 230 pages, in an online meeting, with no power to amend. The consultation passed many members by. {moments: [1324, 2026, 2123, 3895, 4495, 5117]}
+    - <The timing could not be helped>: The new Synod did not exist until November, and the Code had to be circulated for three weeks before it could be debated. It was held back from July so that consultation could continue. {moments: [3074, 4807, 6607]}
+  - <Only the bishops have scrutinised it>: The House of Bishops is the only House to have examined the Code, and it is unclear who else would examine a revised version. {moments: [4618]}
+
+[Adjourn to February]: The debate should be adjourned and resumed at the February 2027 group of sessions. {outcome: "Lost on a show of ticks and crosses on screen. No figures were announced.", moments: [5974, 6397]}
+  + <Two months would give a better Code>: Everyone agrees the tool needs revising. Two months would allow that, so that Synod could approve a better document wholeheartedly in February. {moments: [1580, 4250, 4334, 5409, 5878, 6100]}
+  + <The deadline is arbitrary>
+  - <An adjourned Code returns unchanged>: An adjourned debate resumes on the same text, so the Code would come back unamended and the improvements would be delayed. {moments: [2400]}
+    - <A revised version could be substituted>: Answering a point of order, the chair ruled that adjournment pauses the debate but would not prevent the House of Bishops substituting a revised version for approval. {moments: [2756, 2913]}
+  - <Delay leaves the gaps open>
+  - <The regulator expects action this year>
