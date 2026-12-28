@@ -24,7 +24,7 @@ def load(path):
         if m["text"]:
             if t in nodes: raise SystemExit(f"defined twice: {t}")
             d = yaml.safe_load(m["data"]) if m["data"] else {}
-            nodes[t] = dict(title=t, text=m["text"].strip(), moments=d.get("moments", []), outcome=d.get("outcome"), kids=[])
+            nodes[t] = dict(title=t, text=m["text"].strip(), moments=d.get("moments", []), ack=d.get("acknowledged", []), outcome=d.get("outcome"), kids=[])
         entry = dict(title=t, rel=m["rel"], ref=not m["text"])
         if depth == 0: roots.append(t)
         else: nodes[stack[depth - 1]]["kids"].append(entry)
@@ -40,7 +40,7 @@ PRIVATE = {"__ROBOTS__": '<meta name="robots" content="noindex">\n', "__SUFFIX__
 PUBLIC = {"__ROBOTS__": "", "__SUFFIX__": "",
           "__BANNER__": '<p class="back"><a href="index.html">General Synod members</a></p>\n<p class="draft"><strong>Draft.</strong> This map is one reading of the debate, made from automatic captions. It has not yet been checked against the official report, which is not published.</p>'}
 def render(meta, nodes, roots, public=False):
-    V = meta["video"]; sp = sorted(meta["speeches"]); mover = set(meta.get("mover", [])); chair = sorted(meta.get("chair", []))
+    V = meta["video"]; house = meta["speeches"]; sp = sorted(house); mover = set(meta.get("mover", [])); chair = sorted(meta.get("chair", []))
     e = html.escape
     def speech_of(m):
         """The start of the speech a moment falls in; None for the chair's rulings."""
@@ -54,6 +54,16 @@ def render(meta, nodes, roots, public=False):
         if real <= mover: return "The mover" if n == 1 else f"The mover, {n} times"
         if real & mover: txt += ", including the mover"
         return "Made in " + txt
+    def count(moments): return len({speech_of(m) for m in moments} - {None})
+    def houses(moments):
+        ss = {speech_of(m) for m in moments} - {None}
+        c = {h: sum(1 for x in ss if house[x] == h) for h in "BCL"}
+        return f'Bishops {c["B"]}, clergy {c["C"]}, laity {c["L"]}' if ss else ""
+    def status(n):
+        r = sum(1 for k in n["kids"] if k["rel"] == "-")
+        reply = "No reply in the debate" if not r else ("1 reply" if r == 1 else f"{r} replies")
+        ack = f'<span class="ack">✓ Accepted by speakers on the other side</span>{times(n["ack"])}' if n["ack"] else ""
+        return f'<p class="src st"><span class="{"rep" if r else "norep"}">{reply}</span>{ack}</p>'
     def times(moments):
         return "".join(f'<a class="t" href="{e(V)}&amp;t={m}s" target="_blank" rel="noopener">{clock(m)}</a>' for m in moments)
     def card(entry, parent_side, depth):
@@ -64,7 +74,8 @@ def render(meta, nodes, roots, public=False):
             return f'<li class="node {cls} ref"><span class="tag"><span aria-hidden="true">{sign}</span> {tag}</span> <a href="#{slug(n["title"])}">{e(n["title"])}</a> <span class="see">(set out elsewhere on this page)</span></li>'
         kids = "".join(card(k, cls, depth + 1) for k in n["kids"])
         return (f'<li class="node {cls}" id="{slug(n["title"])}"><div class="box"><span class="tag"><span aria-hidden="true">{sign}</span> {tag}</span>'
-                f'<h4>{e(n["title"])}</h4><p>{e(n["text"])}</p><p class="src"><span class="n">{who(n["moments"])}</span>{times(n["moments"])}</p></div>'
+                f'<h4>{e(n["title"])}</h4><p>{e(n["text"])}</p><p class="src"><span class="n">{who(n["moments"])}</span>{times(n["moments"])}</p>'
+                f'<p class="src hs">{houses(n["moments"])}</p>{status(n)}</div>'
                 + (f'<ul class="kids">{kids}</ul>' if kids else "") + "</li>")
     def diagram(r):
         """Boxes and lines: the contention on the left, points in the next column, replies to the right."""
@@ -77,12 +88,12 @@ def render(meta, nodes, roots, public=False):
             if ys: y = (ys[0][0] + ys[-1][0]) / 2
             else: y = row[0] * PITCH; row[0] += 1
             for ky, k in ys:
-                lines.append((x + W, y + H / 2, x + W + GAP, ky + H / 2, k["rel"]))
+                lines.append((x + W, y + H / 2, x + W + GAP, ky + H / 2, k["rel"], count(nodes[k["title"]]["moments"])))
             cls = ("for" if entry["rel"] == "+" else "against") + (" ref" if entry["ref"] else "")
             sign = "+" if entry["rel"] == "+" else "−"
-            word = "For" if entry["rel"] == "+" else "Against"
+            word = "For" if entry["rel"] == "+" else "Against"; c = count(n["moments"])
             boxes.append(f'<a class="d {cls}" href="#{slug(n["title"])}" style="left:{x}px;top:{y:.0f}px;width:{W}px;height:{H}px">'
-                         f'<span class="s" aria-hidden="true">{sign}</span><span class="vh">{word}: </span><span>{e(n["title"])}</span></a>')
+                         f'<span class="s" aria-hidden="true">{sign}</span><span class="vh">{word}: </span><span class="tt">{e(n["title"])}</span><span class="c">{c}<span class="vh"> speech{"es" if c != 1 else ""}{", accepted by the other side" if n["ack"] else ""}</span>{'<span aria-hidden="true"> ✓</span>' if n["ack"] else ""}</span></a>')
             return y
         n = nodes[r]; tops = []
         for rel in "+-":
@@ -91,13 +102,13 @@ def render(meta, nodes, roots, public=False):
             row[0] += 0.5
         height = (row[0] - 0.5 - 1) * PITCH + H
         y0 = max(0, min(height - H0, (tops[0][0] + tops[-1][0]) / 2 + H / 2 - H0 / 2))
-        for ky, k in tops: lines.append((W0, y0 + H0 / 2, W0 + GAP, ky + H / 2, k["rel"]))
+        for ky, k in tops: lines.append((W0, y0 + H0 / 2, W0 + GAP, ky + H / 2, k["rel"], count(nodes[k["title"]]["moments"])))
         width = W0 + maxd[0] * (W + GAP)
-        paths = "".join(f'<path class="{"for" if rel == "+" else "against"}" d="M{x1:.0f} {y1:.0f} C{x1 + 30:.0f} {y1:.0f} {x2 - 30:.0f} {y2:.0f} {x2:.0f} {y2:.0f}"/>' for x1, y1, x2, y2, rel in lines)
+        paths = "".join(f'<path class="{"for" if rel == "+" else "against"}" stroke-width="{1 + 0.75 * c:.2f}" d="M{x1:.0f} {y1:.0f} C{x1 + 30:.0f} {y1:.0f} {x2 - 30:.0f} {y2:.0f} {x2:.0f} {y2:.0f}"/>' for x1, y1, x2, y2, rel, c in lines)
         root = f'<div class="d root" style="left:0;top:{y0:.0f}px;width:{W0}px;height:{H0}px"><span>{e(n["text"])}</span></div>'
         return (f'<div class="dscroll" tabindex="0" role="group" aria-label="Diagram of the argument. The same content is set out in full below.">'
                 f'<div class="diagram" style="width:{width}px;height:{height:.0f}px"><svg width="{width}" height="{height:.0f}" aria-hidden="true">{paths}</svg>{root}{"".join(boxes)}</div></div>'
-                f'<p class="dnote">Each line joins a point to the claim it supports (green, +) or opposes (red, −). A dashed box repeats a point shown elsewhere. Choose a box to read the point in full.</p>')
+                f'<p class="dnote">Each line joins a point to the claim it supports (green, +) or opposes (red, −). The number is how many speeches made the point, and a thicker line means more speeches. A tick means speakers on the other side accepted the point. A box with nothing to its right got no reply. A dashed box repeats a point shown elsewhere. Choose a box to read the point in full.</p>')
     out = []
     for r in roots:
         n = nodes[r]
@@ -159,7 +170,7 @@ a.t:hover, a.t:focus-visible { outline:2px solid var(--accent); }
 .dscroll { overflow-x:auto; margin:0 0 6px; padding:4px 2px 10px; }
 .diagram { position:relative; margin:0 auto; font:13px/1.25 system-ui, sans-serif; }
 .diagram svg { position:absolute; left:0; top:0; }
-.diagram path { fill:none; stroke-width:2; }
+.diagram path { fill:none; stroke-linecap:round; }
 .diagram path.for { stroke:var(--for); }
 .diagram path.against { stroke:var(--against); }
 .d { position:absolute; display:flex; align-items:center; gap:7px; padding:4px 9px; border-radius:8px; border:1.5px solid; color:var(--fg); text-decoration:none; }
@@ -167,6 +178,12 @@ a.t:hover, a.t:focus-visible { outline:2px solid var(--accent); }
 .d.against { background:var(--againstbg); border-color:var(--against); }
 .d.ref { border-style:dashed; background:var(--row); }
 .d .s { font-weight:700; font-size:15px; }
+.d .tt { flex:1; }
+.d .c { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.src.hs { margin-top:3px !important; }
+.src.st { margin-top:3px !important; }
+.norep { font-weight:600; }
+.ack { color:var(--for); font-weight:600; margin-left:8px; }
 .d.for .s { color:var(--for); } .d.against .s { color:var(--against); }
 .d.root { background:var(--row); border:2px solid var(--accent); font:15px/1.3 Georgia, serif; text-align:center; justify-content:center; }
 a.d:hover, a.d:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
@@ -202,7 +219,8 @@ __MAPS__
 <footer>
 <p><strong>How to read this draft</strong></p>
 <ul>
-<li>It maps what was argued, not who was right. The order of boxes carries no weight, and the count of speeches shows how often a point was made, not how strong it is.</li>
+<li>It maps what was argued, not who was right. The order of boxes carries no weight.</li>
+<li>Four measures are shown for each point, and none of them is a judgement of how strong it is. <strong>Speeches</strong>: how many speeches made the point. The chair chooses who is called, so this also reflects who got to speak. <strong>Houses</strong>: how those speeches divide between bishops, clergy and laity. <strong>Replies</strong>: whether anyone answered the point in the debate. A reply is not a refutation, and "no reply" does not mean the point was accepted. <strong>Accepted by the other side</strong>: a speaker arguing the other way granted the point, in whole or in part.</li>
 <li>Each box is a summary in the archive's words of points made by one or more speakers. The grouping is a judgement. Nothing has been added that was not said.</li>
 <li>Speakers are not named. Follow a time link to hear the speech.</li>
 <li>Source: the Church of England's <a href="__VIDEO__">video of the session</a>, through YouTube's automatic captions, which mishear some words. The official Report of Proceedings is not yet published.</li>
