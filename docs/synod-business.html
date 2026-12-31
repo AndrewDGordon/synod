@@ -121,7 +121,10 @@ table.vt tr:first-child th { color:var(--muted); font-weight:600; border-bottom:
   var MOT = D.kinds.indexOf('motion'), AM = D.kinds.indexOf('amendment');
   function hay(r) { if (!r.h) r.h = [r.t, r.x, r.e, r.p.join(' '), r.c, r.m, r.z, 'item ' + r.n].join(' \n ').toLowerCase().replace(/[’‘]/g, "'"); return r.h; }
   function terms() { var s = q.value.toLowerCase().replace(/[’‘]/g, "'"), out = [], m, re = /"([^"]+)"|(\S+)/g; while ((m = re.exec(s))) out.push(m[1] || m[2]); return out; }
+  var ONLY = null;                                         // #e=2017-02/501,2017-02/504 shows just those entries
+  function fromHash() { var m = /^#e=(.+)$/.exec(decodeURIComponent(location.hash)); ONLY = m ? m[1].split(',') : null; }
   function match(r, T) {
+    if (ONLY && ONLY.indexOf(r.i) < 0) return false;
     if (fs.value && r.s !== fs.value) return false;
     if (fk.value === 'ma') { if (r.k !== MOT && r.k !== AM) return false; } else if (fk.value !== '' && r.k !== +fk.value) return false;
     if (fr.value && r.r !== fr.value) return false;
@@ -163,7 +166,8 @@ table.vt tr:first-child th { color:var(--muted); font-weight:600; border-bottom:
   function draw() {
     var T = terms(); cur = R.filter(function (r) { return match(r, T); });
     $('count').innerHTML = '<b>' + cur.length.toLocaleString('en-GB') + '</b> ' + (cur.length === 1 ? 'entry' : 'entries');
-    $('clear').hidden = !(q.value || fs.value || fk.value || fr.value || ft.value || fv.checked);
+    if (ONLY) $('count').innerHTML += ' <span>linked from another page; clear the filters to see everything</span>';
+    $('clear').hidden = !(ONLY || q.value || fs.value || fk.value || fr.value || ft.value || fv.checked);
     $('res').innerHTML = cur.length ? cur.slice(0, shown).map(function (r) { return card(r, T); }).join('') : '<li class="empty">Nothing matches. Try fewer words or clear the filters.</li>';
     $('more').hidden = cur.length <= shown; $('more').textContent = 'Show more (' + (cur.length - shown).toLocaleString('en-GB') + ' left)';
   }
@@ -171,7 +175,8 @@ table.vt tr:first-child th { color:var(--muted); font-weight:600; border-bottom:
   var timer; q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(reset, 120); });
   [fs, fk, fr, ft, fv].forEach(function (el) { el.addEventListener('change', reset); });
   $('more').addEventListener('click', function () { shown += PAGE; draw(); });
-  $('clear').addEventListener('click', function () { q.value = ''; fs.value = fk.value = fr.value = ft.value = ''; fv.checked = false; reset(); q.focus(); });
+  $('clear').addEventListener('click', function () { q.value = ''; fs.value = fk.value = fr.value = ft.value = ''; fv.checked = false; if (ONLY) { ONLY = null; history.replaceState(null, '', location.pathname + location.search); } reset(); q.focus(); });
+  window.addEventListener('hashchange', function () { fromHash(); reset(); }); fromHash();
   $('res').addEventListener('click', function (e) { if (e.target.classList.contains('showall')) { e.target.previousElementSibling.classList.remove('clamp'); e.target.remove(); } });
   fk.value = 'ma'; draw();
 })();
