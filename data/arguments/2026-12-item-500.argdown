@@ -4,6 +4,10 @@ session: 2026-12
 item: "2026-12/500"
 video: https://www.youtube.com/watch?v=GJhzu0j3Yik
 status: draft
+lede: "General Synod met online for one item: whether to approve changes to the Code of Practice on managing safeguarding concerns and allegations (Item 500, GS 2473). This map sets out the points made for and against, and the replies to them. A motion to adjourn the debate was moved and lost before the vote."
+basis: "made from automatic captions. It has not yet been checked against the official report, which is not published."
+names_note: "Speakers are not named. Follow a time link to hear the speech."
+source_html: 'Source: the Church of England''s <a href="https://www.youtube.com/watch?v=GJhzu0j3Yik">video of the session</a>, through YouTube''s automatic captions, which mishear some words. The official Report of Proceedings is not yet published.'
 # Start of each speech, in seconds into the video, with the House of the speaker (B bishops, C clergy,
 # L laity). A claim's "speeches" count is the number of distinct speeches its moments fall in.
 # The mover spoke at 712, 6187 and 6840; the mover of the adjournment at 6100. Rulings from the
